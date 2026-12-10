@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Thi Tốt Nghiệp THPT Môn Tin Học - Quyển 2</title>
+  <style>
+    :root {
+      --sky-primary: #0284c7;
+      --sky-dark: #0369a1;
+      --sky-light: #e0f2fe;
+      --sky-bg: #f0f9ff;
+      --white: #ffffff;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --border-soft: #bae6fd;
+      --green-bg: #dcfce7;
+      --green-border: #16a34a;
+      --red-bg: #fee2e2;
+      --red-border: #dc2626;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--sky-bg);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
+      color: var(--white);
+      padding: 22px 24px;
+      text-align: center;
+      box-shadow: 0 3px 12px rgba(2, 132, 199, 0.22);
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.5rem; letter-spacing: 0.2px; }
+    header p { margin: 0; font-size: 0.96rem; opacity: 0.96; }
+
+    .container { max-width: 1220px; margin: 24px auto 44px; padding: 0 16px; }
+
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .topic-card {
+      background: var(--white);
+      border: 2px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 15px 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .topic-card:hover { transform: translateY(-2px); border-color: var(--sky-primary); }
+    .topic-card.active {
+      background: var(--sky-light);
+      border-color: var(--sky-primary);
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.16);
+    }
+    .topic-badge {
+      display: inline-block;
+      background: var(--sky-primary);
+      color: var(--white);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 7px;
+    }
+    .topic-title { font-weight: 700; font-size: 1rem; color: var(--sky-dark); }
+    .topic-meta { font-size: 0.82rem; color: var(--text-sub); margin-top: 4px; }
+
+    .main-box {
+      background: var(--white);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(2, 132, 199, 0.06);
+    }
+    .topic-heading { margin: 0 0 16px; color: var(--sky-dark); font-size: 1.28rem; }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      border-bottom: 2px solid var(--sky-light);
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      background: var(--sky-light);
+      color: var(--sky-dark);
+      transition: background 0.15s ease;
+    }
+    .tab-btn.active { background: var(--sky-primary); color: var(--white); }
+
+    .theory-box h3 {
+      color: var(--sky-dark);
+      border-left: 4px solid var(--sky-primary);
+      padding-left: 10px;
+      margin-top: 20px;
+      margin-bottom: 8px;
+      font-size: 1.08rem;
+    }
+    .theory-box ul { padding-left: 20px; margin-top: 6px; }
+    .theory-box li { margin-bottom: 6px; }
+    table.info-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 0.92rem;
+    }
+    table.info-table th, table.info-table td {
+      border: 1px solid var(--border-soft);
+      padding: 8px 12px;
+      text-align: left;
+    }
+    table.info-table th { background: var(--sky-light); color: var(--sky-dark); }
+    code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #be123c;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 0.9em;
+    }
+
+    .student-bar {
+      background: var(--sky-light);
+      border: 1px solid var(--border-soft);
+      padding: 18px;
+      border-radius: 10px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr auto;
+      gap: 12px;
+      align-items: end;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 700px) { .student-bar { grid-template-columns: 1fr; } }
+    .field-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--sky-dark);
+      margin-bottom: 5px;
+    }
+    .field-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #7dd3fc;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: var(--white);
+    }
+    .btn-start {
+      background: var(--sky-primary);
+      color: var(--white);
+      border: none;
+      padding: 11px 22px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .btn-start:hover { background: var(--sky-dark); }
+
+    .scoring-note {
+      background: #f0f9ff;
+      border: 1px dashed #38bdf8;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      color: var(--sky-dark);
+      margin-bottom: 18px;
+    }
+
+    /* Bố cục 2 cột: câu hỏi bên trái, bảng chọn câu hỏi bên phải */
+    .exam-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .exam-layout { grid-template-columns: 1fr; }
+    }
+
+    .navigator-panel {
+      background: #f8fafc;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 15px;
+      position: sticky;
+      top: 14px;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.08);
+      max-height: calc(100vh - 28px);
+      overflow-y: auto;
+    }
+    @media (max-width: 960px) {
+      .navigator-panel {
+        position: static;
+        max-height: none;
+        order: -1;
+      }
+    }
+    .nav-header {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .nav-title { font-weight: 700; color: var(--sky-dark); font-size: 0.96rem; }
+    .nav-legend {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 10px;
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      margin-bottom: 8px;
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    .nav-section-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin: 10px 0 6px;
+    }
+    .nav-buttons {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+      gap: 6px;
+    }
+    .nav-q-btn {
+      height: 32px;
+      border-radius: 7px;
+      border: 1px solid #94a3b8;
+      background: var(--white);
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      padding: 0 4px;
+    }
+    .nav-q-btn:hover { border-color: var(--sky-primary); color: var(--sky-primary); }
+    .nav-q-btn.answered {
+      background: var(--sky-primary);
+      border-color: var(--sky-primary);
+      color: var(--white);
+    }
+    .nav-q-btn.res-right {
+      background: var(--green-border);
+      border-color: var(--green-border);
+      color: var(--white);
+    }
+    .nav-q-btn.res-wrong {
+      background: var(--red-border);
+      border-color: var(--red-border);
+      color: var(--white);
+    }
+
+    .q-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+      background: #f8fafc;
+      scroll-margin-top: 24px;
+    }
+    .q-prompt { font-weight: 700; margin-bottom: 10px; white-space: pre-line; }
+    .q-context {
+      background: var(--white);
+      border-left: 4px solid var(--sky-primary);
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      border-radius: 4px;
+      font-size: 0.93rem;
+      white-space: pre-line;
+      font-family: inherit;
+    }
+    .opt-item {
+      display: block;
+      padding: 9px 12px;
+      margin: 6px 0;
+      background: var(--white);
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .opt-item:hover { background: var(--sky-light); }
+    .opt-correct { background: var(--green-bg) !important; border-color: var(--green-border) !important; font-weight: 600; }
+    .opt-wrong { background: var(--red-bg) !important; border-color: var(--red-border) !important; }
+
+    .tf-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--white);
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      gap: 12px;
+    }
+    @media (max-width: 640px) { .tf-item { flex-direction: column; align-items: flex-start; } }
+    .tf-radios { display: flex; gap: 14px; flex-shrink: 0; }
+
+    .btn-submit {
+      background: #16a34a;
+      color: var(--white);
+      border: none;
+      padding: 14px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1.04rem;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 18px;
+    }
+    .btn-submit:hover:not(:disabled) { background: #15803d; }
+    .btn-submit:disabled { opacity: 0.7; cursor: not-allowed; }
+
+    .result-panel {
+      background: #ecfdf5;
+      border: 2px solid #16a34a;
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 20px;
+      text-align: center;
+    }
+    .result-score { font-size: 1.35rem; font-weight: 800; color: var(--sky-dark); margin: 6px 0; }
+    .answer-summary-box {
+      text-align: left;
+      background: var(--white);
+      border: 1px solid #bbf7d0;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.88rem;
+      max-height: 240px;
+      overflow-y: auto;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>ÔN THI TỐT NGHIỆP THPT MÔN TIN HỌC (QUYỂN 2)</h1>
+  <p>Trường THPT Nguyễn Trãi – Bình Dương | GV phụ trách: Nguyễn Thị Ngọc Hương</p>
+</header>
+
+<div class="container">
+  <div class="topic-grid" id="topicCards"></div>
+
+  <div class="main-box">
+    <h2 class="topic-heading" id="activeTopicTitle"></h2>
+
+    <div class="tabs">
+      <button class="tab-btn active" id="tabTheoryBtn" onclick="switchMode('theory')">Kiến thức cần học</button>
+      <button class="tab-btn" id="tabQuizBtn" onclick="switchMode('quiz')">Làm bài trắc nghiệm</button>
+    </div>
+
+    <div id="theoryPanel" class="theory-box"></div>
+
+    <div id="quizPanel" style="display:none;">
+      <div class="student-bar">
+        <div class="field-group">
+          <label for="studentName">Họ và tên học sinh (*)</label>
+          <input type="text" id="studentName" placeholder="Nhập họ và tên..." />
+        </div>
+        <div class="field-group">
+          <label for="studentClass">Lớp (*)</label>
+          <input type="text" id="studentClass" placeholder="Ví dụ: 12A6" />
+        </div>
+        <button class="btn-start" onclick="beginQuiz()">Bắt đầu làm bài</button>
+      </div>
+
+      <div id="examArea" style="display:none;">
+        <div class="scoring-note" id="scoringRuleBox"></div>
+        <div class="exam-layout">
+          <div class="questions-column">
+            <div id="questionContainer"></div>
+            <button class="btn-submit" id="submitExamBtn" onclick="submitExam()">NỘP BÀI &amp; LƯU KẾT QUẢ</button>
+            <div id="resultContainer"></div>
+          </div>
+          <aside class="navigator-panel" id="questionNavigator"></aside>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const FIXED_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyLOdnFIxdmYAKd-p8jjHY2ra9oj-XlGqCGGviw6KHpW20Iuk52wouoZ1-5-UyPaBxBwQ/exec";
+const TOPICS = [{"id": 1, "badge": "CHỦ ĐỀ 1", "title": "GIỚI THIỆU TRÍ TUỆ NHÂN TẠO", "theoryHtml": "\n          <h3>1. Khái niệm và đặc trưng cơ bản của AI</h3>\n          <p><strong>Trí tuệ nhân tạo (AI)</strong> là các hệ thống được xây dựng và lập trình bởi con người để máy tính có khả năng thực hiện các hành vi thông minh như con người.</p>\n          <ul>\n            <li><strong>Khả năng học:</strong> Nắm bắt thông tin từ dữ liệu và điều chỉnh hành vi dựa trên thông tin mới.</li>\n            <li><strong>Khả năng suy luận:</strong> Vận dụng logic và tri thức để đưa ra quyết định hoặc kết luận.</li>\n            <li><strong>Khả năng nhận thức:</strong> Cảm nhận và hiểu biết môi trường qua cảm biến và dữ liệu đầu vào.</li>\n            <li><strong>Khả năng hiểu ngôn ngữ:</strong> Đọc, hiểu, diễn giải và tạo ra văn bản tương tự như con người.</li>\n            <li><strong>Khả năng giải quyết vấn đề:</strong> Phối hợp tri thức, nhận thức, suy luận và hiểu ngôn ngữ để giải quyết các vấn đề đặt ra.</li>\n          </ul>\n          <h3>2. Phân loại AI</h3>\n          <ul>\n            <li><strong>AI hẹp (ANI):</strong> Thực hiện một hoặc một số nhiệm vụ cụ thể (hầu hết hệ thống AI hiện nay).</li>\n            <li><strong>AI tổng quát (AGI):</strong> Có khả năng tự học từ dữ liệu mới, tự chuyển đổi và áp dụng tri thức từ lĩnh vực này sang lĩnh vực khác.</li>\n          </ul>\n          <h3>3. Ứng dụng và cảnh báo rủi ro của AI</h3>\n          <ul>\n            <li><strong>Ứng dụng tiêu biểu:</strong> Tìm kiếm bằng giọng nói, nhận dạng khuôn mặt, hỗ trợ chẩn đoán hình ảnh y khoa (X-quang, CT, MRI), tối ưu tưới tiêu/phát hiện sâu bệnh nông nghiệp, điều phối logistics, điều khiển giao thông thông minh, hỗ trợ sinh mã nguồn và tối ưu phần mềm.</li>\n            <li><strong>Cảnh báo:</strong> Dữ liệu huấn luyện thiên vị gây bất công/đạo đức; tấn công mạng tinh vi; nguy cơ xâm phạm quyền riêng tư; thay đổi cơ cấu việc làm và sự phụ thuộc quá mức vào công nghệ.</li>\n          </ul>\n        ", "mcq": [{"q": "Rủi ro nào sau đây có thể xảy ra khi AI trở nên phổ biến trong xã hội?", "opts": ["Tăng cường sự kết nối giữa con người.", "Tạo ra sự phụ thuộc quá mức vào công nghệ.", "Cải thiện khả năng giao tiếp giữa các quốc gia.", "Giảm thiểu chi phí sản xuất."], "ans": 1}, {"q": "Phương án nào sau đây nêu đúng một trong những cảnh báo về AI trong tương lai?", "opts": ["AI không thể thay thế con người trong công việc.", "AI có thể tạo ra các vấn đề về đạo đức do dữ liệu huấn luyện thiên vị.", "AI chỉ được tạo ra để sử dụng trong lĩnh vực y tế.", "AI có thể tạo ra người máy mà không thể được sử dụng trong giáo dục."], "ans": 1}, {"q": "Trong tương lai, mối lo ngại nào về AI có liên quan trực tiếp đến quyền riêng tư?", "opts": ["AI sẽ tự động đăng nhập vào các tài khoản ngân hàng mà không cần xác thực bảo mật.", "AI có thể theo dõi và giám sát mọi hoạt động trực tuyến của người dùng mà không được phép.", "AI sẽ yêu cầu người dùng chia sẻ tất cả thông tin cá nhân để truy cập dịch vụ.", "AI sẽ khiến thông tin cá nhân bị xoá hoàn toàn khỏi các hệ thống trực tuyến."], "ans": 1}, {"q": "Phương án nào sau đây nêu đúng một trong những cảnh báo về sự phát triển của AI trong tương lai liên quan đến an ninh mạng?", "opts": ["AI có thể cải thiện hoàn toàn an ninh mạng khỏi sự tấn công của các hacker.", "AI không thể áp dụng vào an ninh mạng vì những hạn chế hiện tại.", "AI có thể tạo ra các cuộc tấn công mạng thông minh và khó bị phát hiện.", "AI không thể bị lợi dụng cho mục đích xấu."], "ans": 2}, {"q": "Trong lĩnh vực y tế, AI có thể hỗ trợ các bác sĩ như thế nào?", "opts": ["Phân tích dữ liệu y khoa để hỗ trợ bác sĩ trong chẩn đoán và điều trị bệnh.", "Giúp phát hiện nhanh các lỗi phần mềm trong hệ thống máy tính.", "Tối ưu hóa các quy trình sản xuất và quản lí hậu cần tại bệnh viện.", "Hỗ trợ bệnh nhân bằng cách tự động cập nhật thông tin sức khoẻ qua mạng."], "ans": 0}, {"q": "Ứng dụng nào sau đây là một ví dụ quan trọng về việc sử dụng AI trong nông nghiệp?", "opts": ["Dự báo thời tiết để điều chỉnh lịch gieo trồng.", "Tối ưu hoá quy trình tưới tiêu thông minh.", "Tạo ra giống cây mới bằng công nghệ gen.", "Phát hiện sâu bệnh và dự đoán năng suất."], "ans": 3}, {"q": "Phương án nào sau đây nêu đúng vai trò của AI có gì trong lĩnh vực lập trình và phát triển phần mềm?", "opts": ["AI chỉ tập trung vào việc tự động hoá các công việc văn phòng.", "AI giúp lập trình viên tự động tạo mã nguồn và tối ưu hoá hiệu suất phần mềm.", "AI tự động hoá các quy trình kinh doanh và dịch vụ khách hàng cho các doanh nghiệp.", "AI đóng vai trò hỗ trợ trong việc viết nội dung và thiết kế đồ hoạ."], "ans": 1}, {"q": "Phương án nào sau đây nêu đúng về khả năng nhận thức được môi trường xung quanh của AI?", "opts": ["Nhận thức và phân tích môi trường thông qua cảm biến và dữ liệu đầu vào để đưa ra quyết định.", "Hoạt động trong môi trường ảo và không có khả năng tương tác với thế giới thực.", "Khả năng tự động điều chỉnh hành vi dựa trên phản hồi từ môi trường xung quanh.", "Khả năng thay thế hoàn toàn cảm giác và nhận thức của con người trong mọi tình huống."], "ans": 0}, {"q": "Phương án nào sau đây nêu đúng về khả năng ứng dụng AI trong giáo dục?", "opts": ["AI chỉ có thể hỗ trợ giáo viên trong việc quản lí lớp học mà không thể tham gia vào quá trình giảng dạy.", "AI có thể phân tích dữ liệu học tập của học sinh để cá nhân hoá phương pháp giảng dạy và hỗ trợ học tập.", "AI có khả năng tự động đánh giá bài kiểm tra và thay thế hoàn toàn vai trò của giáo viên.", "AI chỉ được sử dụng trong các môi trường giáo dục trực tuyến mà không có khả năng hỗ trợ trong các lớp học truyền thống."], "ans": 1}, {"q": "Lí do nào sau đây giải thích đúng cho việc AI được coi là một hệ thống thông minh?", "opts": ["AI có thể tự động thực hiện các nhiệm vụ cơ bản mà không cần sự can thiệp của con người.", "AI hoạt động chủ yếu dựa trên các lệnh cố định mà không cần dữ liệu mới.", "AI có khả năng thực hiện các hành vi thông minh như con người, bao gồm học hỏi và ra quyết định chính xác.", "AI không cần phải thu thập thông tin từ môi trường để thực hiện nhiệm vụ."], "ans": 2}, {"q": "Khả năng nào sau đây là điểm nổi bật nhất của AI so với các hệ thống máy tính thông thường?", "opts": ["Chơi game tự động linh hoạt nhất hiện nay.", "Học hỏi và điều chỉnh hành vi dựa trên thông tin mới.", "Kết nối Internet tốc độ cao và phù hợp với hệ thống máy tính.", "Lưu trữ dữ liệu lớn mà không cần quản lí."], "ans": 1}, {"q": "Một hệ thống AI có khả năng suy luận và học hỏi có thể làm công việc nào sau đây?", "opts": ["Sử dụng dữ liệu có sẵn để đưa ra các quyết định dựa trên logic.", "Thực hiện các nhiệm vụ cố định mà không cần thông tin mới.", "Chỉ có thể thực hiện một nhiệm vụ đơn lẻ như một chiếc máy tính thông thường.", "Không thể điều chỉnh hành vi dựa trên thông tin mới."], "ans": 0}, {"q": "Phương án nào sau đây giải thích cho việc AI được coi là một công cụ hữu ích trong việc quản lí chuỗi cung ứng và hậu cần?", "opts": ["AI chỉ giúp quản lí thông tin khách hàng và hỗ trợ quảng cáo.", "AI tối ưu hoá quá trình lưu trữ, sản xuất và vận chuyển hàng hoá một cách hiệu quả.", "AI có khả năng thay thế hoàn toàn nhân viên trong các kho hàng và nhà máy.", "AI giúp cải thiện hệ thống an ninh và theo dõi sản phẩm tại các cửa hàng bán lẻ."], "ans": 1}, {"q": "Lí do nào sau đây giải thích đúng cho việc AI đang trở thành một phần không thể thiếu trong các hệ thống giao thông thông minh hiện đại?", "opts": ["AI chỉ giám sát các xe tự lái và không ảnh hưởng đến các phương tiện giao thông khác.", "AI giúp dự đoán tình trạng giao thông và điều chỉnh lưu lượng xe để giảm tắc nghẽn.", "AI chỉ có khả năng hỗ trợ tài xế thông qua các ứng dụng bản đồ số.", "AI chỉ hỗ trợ việc quản lí các bãi đậu xe và giám sát giao thông khu vực đô thị nhỏ."], "ans": 1}, {"q": "Lí do nào sau đây giải thích đúng cho việc AI có thể gây ra các vấn đề đạo đức trong tương lai?", "opts": ["AI có thể làm tăng số lượng công việc cho con người mà không vi phạm vấn đề đạo đức.", "Dữ liệu huấn luyện của AI có thể chứa đựng những yếu tố thiên vị, dẫn đến quyết định không công bằng.", "AI không thể phân tích dữ liệu từ nhiều nguồn khác nhau.", "AI chỉ hoạt động dựa trên những lệnh lập trình sẵn và không học từ dữ liệu mới."], "ans": 1}, {"q": "Phương án nào sau đây nêu đúng điểm khác biệt chính giữa AGI và ANI?", "opts": ["AGI có thể tự học và áp dụng tri thức từ lĩnh vực này sang lĩnh vực khác, trong khi ANI chỉ có thể thực hiện một nhiệm vụ cụ thể.", "ANI có khả năng thực hiện nhiều nhiệm vụ phức tạp hơn AGI.", "AGI chỉ có thể thực hiện các nhiệm vụ được lập trình sẵn, trong khi ANI có khả năng tự học từ dữ liệu.", "AGI không thể thực hiện nhiệm vụ cụ thể nào, trong khi ANI có thể thực hiện tất cả các nhiệm vụ."], "ans": 0}], "tf": [{"context": "Công ty Amazon đã phát triển nhiều dịch vụ, bao gồm thương mại điện tử, dịch vụ điện toán đám mây và nền tảng trợ lí ảo Alexa. Gần đây, Amazon cũng đang đầu tư vào lĩnh vực y tế với các dịch vụ chăm sóc sức khoẻ trực tuyến.\nMột số ý kiến được đưa ra như sau:", "items": [{"text": "a) Amazon Prime là dịch vụ thương mại điện từ cung cấp giao hàng nhanh và miễn phí cho các thành viên.", "ans": true}, {"text": "b) Amazon Web Services (AWS) là dịch vụ lưu trữ đám mây với khả năng mở rộng không giới hạn.", "ans": true}, {"text": "c) Trợ lí ảo Alexa của Amazon có thể chẩn đoán được các bệnh nguy hiểm như ung thư.", "ans": false}, {"text": "d) Amazon đang phát triển nến tảng y tế trực tuyến để kết nối bác sĩ với bệnh nhân qua video.", "ans": true}]}, {"context": "Apple là một trong những công tỉ công nghệ hàng đầu thế giới với các sản phẩm như iPhone, iPad và dịch vụ iCloud. Ngoài ra, Apple cũng đang đầu tư mạnh vào lĩnh vực sức khoẻ thông qua Apple Watch với các tính năng theo dõi sức khoẻ.\nMột số người đưa ra các ý kiến sau:", "items": [{"text": "a) iCloud là một dịch vụ lưu trữ đám mây của Apple cho phép người dùng lưu trữ dữ liệu trực tuyến.", "ans": true}, {"text": "b) Apple Watch chỉ có thể theo dõi nhịp tim của người dùng.", "ans": false}, {"text": "c) iPhone là sản phẩm duy nhất của Apple có khả năng kết nối Internet.", "ans": true}, {"text": "d) Apple Watch có thể cảnh báo người dùng về nhịp tim bất thường và giúp phát hiện sớm các dấu hiệu của bệnh tim mạch.", "ans": true}]}, {"context": "Microsoft là một tập đoàn công nghệ lớn cung cấp các dịch vụ như hệ điều hành Windows, bộ công cụ Microsoft Office và dịch vụ đám mây Azure. Microsoft cũng đang đầu tư vào AI để nâng cao khả năng tự động hoá và bảo mật.\nMột số người đưa ra các ý kiến sau:", "items": [{"text": "a) Microsoft Office là một bộ phần mềm văn phòng cung cấp các ứng dụng như Word, Excel, PowerPoint.", "ans": true}, {"text": "b) Dịch vụ đám mây Microsoft Azure chỉ được sử dụng để lưu trữ dữ liệu.", "ans": false}, {"text": "c) Windows là hệ điều hành duy nhất của Microsoft.", "ans": false}, {"text": "d) Microsoft đang sử dụng AI để cải thiện khả năng bảo mật dữ liệu trên Azure, giúp bảo vệ người dùng trước các cuộc tấn công mạng.", "ans": true}]}, {"context": "AI đang cách mạng hoá ngành giao thông với sự phát triển của các phương tiện tự lái và các hệ thống quản lí giao thông thông minh.\nSau đây là các phát biểu về AI trong lĩnh vực giao thông:", "items": [{"text": "a) Xe tự lái sử dụng AI để phát hiện và tránh va chạm với các chướng ngại vật.", "ans": true}, {"text": "b) AI có thể hoàn toàn thay thế con người trong việc điều khiển xe.", "ans": false}, {"text": "c) AI giúp cải thiện lưu lượng giao thông bằng cách điều khiển đèn giao thông dựa trên tình hình thực tế.", "ans": true}, {"text": "d) AI hỗ trợ giảm thiểu tai nạn giao thông bằng cách đưa ra các cảnh báo cho người lái xe dựa trên dữ liệu thu thập từ môi trường xung quanh.", "ans": true}]}, {"context": "AI đang được ứng dụng rộng rãi trong lĩnh vực y tế, từ việc hỗ trợ chẩn đoán bệnh đến theo dõi sức khoẻ người bệnh.\nSau đây là các phát biểu về AI trong lĩnh vực y tế:", "items": [{"text": "a) AI có thể phân tích hình ảnh y khoa để hỗ trợ bác sĩ chẩn đoán.", "ans": true}, {"text": "b) AI có thể thay thế hoàn toàn bác sĩ trong việc điều trị bệnh.", "ans": false}, {"text": "c) AI giúp cá nhân hoá việc điều trị bệnh cho từng bệnh nhân dựa trên dữ liệu y khoa.", "ans": true}, {"text": "d) AI hỗ trợ các bác sĩ phát hiện các triệu chứng bệnh tiềm ẩn mà có thể bị bỏ sót trong quá trình kiểm tra thông thường.", "ans": true}]}, {"context": "AI có nhiều tác động tích cực và tiêu cực đến nền kinh tế và xã hội. Tuy nhiên, việc ứng dụng AI cũng đặt ra nhiều câu hỏi về tính bảo mật và quyền riêng tư.\nSau đây là các phát biểu về tác động của AI đối với con người:", "items": [{"text": "a) AI có thể thay thế hoàn toàn con người trong tất cả các lĩnh vực công việc.", "ans": false}, {"text": "b) AI có thể giúp tăng năng suất lao động nhưng cũng gây ra những lo ngại về việc mất việc làm.", "ans": true}, {"text": "c) AI không thể thu thập thông tin cá nhân từ các hoạt động trực tuyến của người dùng.", "ans": false}, {"text": "d) AI có thể theo dõi hành vi của con người trên mạng và thu thập dữ liệu cá nhân để phục vụ mục đích quảng cáo.", "ans": true}]}]}, {"id": 2, "badge": "CHỦ ĐỀ 2", "title": "MẠNG MÁY TÍNH VÀ INTERNET", "theoryHtml": "\n          <h3>1. Một số thiết bị mạng thông dụng</h3>\n          <table class=\"info-table\">\n            <tr><th>Thiết bị</th><th>Vai trò / Chức năng chính</th></tr>\n            <tr><td><strong>Modem</strong></td><td>Điều chế tín hiệu số thành tương tự để truyền đi và giải điều chế tín hiệu nhận về.</td></tr>\n            <tr><td><strong>Access Point (AP)</strong></td><td>Tạo ra mạng WLAN, kết nối các thiết bị không dây vào mạng LAN.</td></tr>\n            <tr><td><strong>Switch</strong></td><td>Kết nối các thiết bị trong mạng nội bộ (LAN) theo mô hình hình sao; mở rộng băng thông và giảm xung đột dữ liệu.</td></tr>\n            <tr><td><strong>Router</strong></td><td>Chuyển tiếp dữ liệu (định tuyến) giữa các mạng khác nhau; kết nối mạng nội bộ với Internet.</td></tr>\n          </table>\n          <h3>2. Giao thức mạng và bộ giao thức TCP/IP</h3>\n          <ul>\n            <li><strong>TCP:</strong> Thiết lập, duy trì, đóng kết nối; chia nhỏ gói tin, kiểm tra lỗi và đảm bảo truyền tải tin cậy, đúng thứ tự.</li>\n            <li><strong>IP:</strong> Định địa chỉ IP cho các gói tin và định tuyến đường đi phù hợp qua mạng.</li>\n            <li><strong>Các giao thức tầng ứng dụng:</strong> <code>HTTP/HTTPS</code> (truyền tải siêu văn bản web), <code>FTP</code> (truyền tệp), <code>SMTP/POP3/IMAP</code> (thư điện tử).</li>\n          </ul>\n          <h3>3. Chia sẻ tài nguyên và kết nối trên thiết bị thông minh</h3>\n          <ul>\n            <li>Chia sẻ thư mục/ổ đĩa trong mạng LAN: Chuột phải → <em>Properties → Sharing / Advanced Sharing</em> và cấu hình quyền (<code>Read</code>, <code>Change</code>, <code>Full Control</code>).</li>\n            <li>Bật <em>Network discovery</em> để các máy tính cùng mạng nội bộ phát hiện và truy cập tài nguyên chia sẻ.</li>\n            <li>Sử dụng tính năng <strong>Mobile hotspot</strong> để chia sẻ kết nối Internet di động cho thiết bị khác.</li>\n          </ul>\n        ", "mcq": [{"q": "Phát biểu nào sau đây mô tả sai về việc kết nối máy tính với các thiết bị khác qua mạng Wi-Fi?", "opts": ["Để kết nối vào mạng Wi-Fi, cần phải biết cả tên mạng và mật khẩu truy cập nếu mạng có bảo mật.", "Hiện nay, hầu hết các laptop và điện thoại thông minh đều được trang bị sẵn Card mạng không dây (NIC) để kết nối vào Wi-Fi.", "Để kết nối laptop hoặc điện thoại thông minh vào Wi-Fi, chỉ cần liên kết với bất kì điểm truy cập nào trong phạm vi phủ sóng.", "Để kết nối máy tính cá nhân hoặc điện thoại thông minh vào mạng Wi-Fi, cần kết nối với Access Point của mạng đó."], "ans": 2}, {"q": "Phương án nào sau đây mô tả đúng về một giao thức mạng có nhiệm vụ truyền tải các gói dữ liệu tin cậy, theo thứ tự và có khả năng kiểm tra lỗi, điều chỉnh tốc độ truyền?", "opts": ["HTTP.", "SMTP.", "TCP.", "IP."], "ans": 2}, {"q": "Phát biểu nào sau đây sai khi nói về các giao thức mạng?", "opts": ["TCP đảm bảo các gói tin được truyền tải tin cậy và theo đúng thứ tự giữa các thiết bị.", "HTTP là giao thức truyền tải siêu văn bản giữa trình duyệt và máy chủ web.", "FTP là giao thức truyền tải tệp tin, thường được sử dụng để chia sẻ tệp qua Internet.", "SMTP được sử dụng để truyền tải tệp tin lớn giữa các máy tính trong mạng."], "ans": 3}, {"q": "Phát biểu nào sau đây mô tả sai về giao thức IP?", "opts": ["Giao thức IP là một phần quan trọng của bộ giao thức Internet, được sử dụng để định danh và truyền tải các gói tin qua mạng.", "IP là viết tắt của Internet Protocol, chịu trách nhiệm định địa chỉ cho các gói tin dữ liệu.", "Hiện nay chỉ có địa chỉ IP phiên bản 6 (IPv6) được sử dụng, các phiên bản cũ như IPv4 đã hoàn toàn bị thay thế và không còn dùng nữa.", "Giao thức IP hỗ trợ việc định tuyến trên mạng, giúp các bộ định tuyến (router) xác định tuyến đường phù hợp để gửi gói tin đến đích."], "ans": 2}, {"q": "Phát biểu nào sau đây mô tả sai về khả năng của thiết bị switch?", "opts": ["Kết nối các thiết bị trong mạng nội bộ theo mô hình hình sao.", "Mở rộng băng thông cho mạng bằng cách phân phối dữ liệu giữa các thiết bị.", "Định tuyến các gói tin giữa các mạng khác nhau.", "Quản lí lưu lượng dữ liệu giữa các thiết bị trong mạng để tránh xung đột."], "ans": 2}, {"q": "Ngoài việc cung cấp kết nối không dây, Access Point còn có chức năng nào sau đây?", "opts": ["Tăng cường khả năng truyền tải dữ liệu cho các thiết bị trong mạng.", "Chuyển đổi tín hiệu số thành tín hiệu tương tự để truyền tải qua mạng.", "Biến đổi tín hiệu tương tự thành tín hiệu số khi nhận dữ liệu.", "Hỗ trợ điều phối và quản lí lưu lượng dữ liệu giữa các thiết bị kết nối."], "ans": 3}, {"q": "Đặc điểm nào sau đây thể hiện một trong những lợi ích của giao thức TCP/IP?", "opts": ["Đảm bảo tính bảo mật cao khi truyền tải dữ liệu qua Internet.", "Cung cấp khả năng kết nối và truyền tải dữ liệu giữa nhiều loại thiết bị khác nhau.", "Hỗ trợ khả năng xử lí và truyền tải các ứng dụng đa phương tiện.", "Đảm bảo các gói dữ liệu được gửi đi theo đúng thứ tự và kiểm tra lỗi trong quá trình truyền tải."], "ans": 1}, {"q": "Phương án nào sau đây mô tả đúng về một giao thức mạng có nhiệm vụ định danh gói tin bằng cách gán địa chỉ IP của trạm gửi và trạm nhận, sau đó xác định tuyến đường tốt nhất cho gói tin?", "opts": ["HTTP.", "SMTP.", "TCP.", "IP."], "ans": 3}, {"q": "Khi đang cấu hình một thiết bị mạng để gửi dữ liệu, điều quan trọng là phải thực hiện một giao thức mạng nhất định ngay trước khi bắt đầu truyền gói dữ liệu. Giao thức nào sau đây cần được thực hiện tại thiết bị gửi trước khi gửi gói dữ liệu đi?", "opts": ["Giao thức TCP (Transmission Control Protocol).", "Giao thức HTTP (Hypertext Transfer Protocol).", "Giao thức FTP (File Transfer Protocol).", "Giao thức ICMP (Internet Control Message Protocol)."], "ans": 0}, {"q": "Lựa chọn nào sau đây cho phép người dùng kích hoạt tính năng chia sẻ tệp tin và thư mục?", "opts": ["Enable Sharing.", "Share this folder.", "Turn on network discovery.", "Allow access to files."], "ans": 2}, {"q": "Thẻ nào trong cửa sổ Properties cho phép người dùng thiết lập chức năng chia sẻ?", "opts": ["General.", "Sharing.", "Security.", "Details."], "ans": 1}, {"q": "Trong một văn phòng, sau khi đã bật tính năng chia sẻ máy in, một nhân viên cần chia sẻ máy in với các đồng nghiệp của mình để họ có thể in tài liệu dễ dàng. Lựa chọn nào sau đây cho phép người dùng thiết lập việc chia sẻ máy in để mọi người cùng sử dụng?", "opts": ["Share this printer.", "Configure printer settings.", "Stop sharing this printer.", "Add a new printer."], "ans": 0}, {"q": "Trong một buổi họp nhóm tại văn phòng, một nhân viên được giao nhiệm vụ chia sẻ một ổ đĩa trên máy tính của mình với đồng nghiệp để họ có thể truy cập và đọc dữ liệu quan trọng. Nhân viên đó cần thực hiện thao tác nào sau đây để chia sẻ ổ đĩa?", "opts": ["Nháy nút phải chuột vào ổ đĩa cần chia sẻ, chọn Properties/Advanced Sharing, chọn nhóm hoặc tên người dùng cần chia sẻ và cấp quyền Full control.", "Nháy nút phải chuột vào ổ đĩa cần chia sẻ, chọn Properties/Advanced Sharing, chọn nhóm hoặc tên người dùng cần chia sẻ và cấp quyền Change.", "Nháy nút phải chuột vào ổ đĩa cần chia sẻ, chọn Properties/Advanced Sharing, chọn nhóm hoặc tên người dùng cần chia sẻ và cấp quyền Read.", "Nháy nút phải chuột vào ổ đĩa cần chia sẻ, chọn Properties/Advanced Sharing, chọn nhóm hoặc tên người dùng cần chia sẻ và cấp tất cả các quyền (Full control, Change, Read)."], "ans": 2}, {"q": "Một nhân viên đang làm việc tại văn phòng và cần chia sẻ kết nối Internet từ điện thoại di động của mình với đồng nghiệp để họ có thể truy cập tài liệu trực tuyến. Phương án nào sau đây mô tả đúng các bước để thiết lập điểm truy cập mạng di động (Mobile hotspot)?", "opts": ["Nhập địa chỉ IP vào trình duyệt để kích hoạt.", "Cài đặt  Mạng & Internet  Bật Mobile hotspot.", "Cài đặt  Ứng dụng  Kích hoạt chia sẻ mạng.", "Mở Bluetooth để kết nối chia sẻ."], "ans": 1}, {"q": "Sau khi kết nối thiết bị thông minh vào mạng Wi-Fi tại nhà, bạn nhận được thông báo rằng hệ thống không thể tìm thấy thiết bị này. Để khắc phục sự cố, bạn cần bật chức năng Network discovery để kiểm tra các thiết bị đã kết nối. Biểu tượng nào sau đây sẽ giúp bạn thực hiện điều này?", "opts": ["Biểu tượng Cài đặt (Settings) trong thanh tác vụ.", "Biểu tượng Mạng (Network) trên màn hình chính.", "Biểu tượng Wi-Fi trong phần thông báo.", "Biểu tượng Cài đặt mạng (Network Settings) trong bảng điều khiển."], "ans": 1}, {"q": "Trong một phòng máy tính của trường học, bạn cần kết nối máy tính của mình với switch để có thể truy cập Internet và chia sẻ tài nguyên. Bạn sẽ sử dụng loại dây nào sau đây để thực hiện kết nối này?", "opts": ["Dây cáp quang (Fiber optic cable).", "Dây cáp mạng Ethernet (Ethernet cable).", "Dây cáp HDMI (HDMI cable).", "Dây cáp USB (USB cable)."], "ans": 1}], "tf": [{"context": "Hiệu trưởng trường THPT ABC yêu cầu nhân viên CNTT tạo một thư mục chia sẻ để lưu trữ báo cáo cuộc họp hàng tháng và cho phép nhóm GIÁO VIÊN có thể xem các báo cáo này. Hãy đánh giá những cách phân quyền sau đây:", "items": [{"text": "a) Phân quyền Full Control cho nhóm Everyone.", "ans": false}, {"text": "b) Phân quyền Read cho nhóm Everyone.", "ans": false}, {"text": "c) Phân quyền Read cho nhóm GIÁO VIÊN.", "ans": true}, {"text": "d) Phân quyền Modify cho nhóm GIÁO VIÊN.", "ans": false}]}, {"context": "Phòng CNTT của trường Đại học XYZ được giao nhiệm vụ tạo một thư mục chia sẻ để lưu trữ Tài liệu năm học 2023-2024 và cần đảm bảo rằng chỉ sinh viên mới có thể đọc được và chỉ giảng viên mới có thể chỉnh sửa. Hãy đánh giá những giải pháp sau đây:", "items": [{"text": "a) Phân quyền Full Control cho nhóm SINH VIÊN.", "ans": false}, {"text": "b) Phân quyền Read cho nhóm GIẢNG VIÊN.", "ans": false}, {"text": "c) Phân quyền Read cho nhóm SINH VIÊN và quyền Modify cho nhóm GIẢNG VIÊN.", "ans": true}, {"text": "d) Phân quyền Modify cho nhóm SINH VIÊN.", "ans": false}]}, {"context": "Trong một trường học, có phòng máy với 30 máy tính kết nối với một hệ thống mạng có đặc điểm như sau:\nCác máy tính có thể chia sẻ tài liệu với nhau qua mạng LAN.\nMột bộ phát Wi-Fi được kết nối với một router.\nCáp Internet được kết nối từ router đến phòng máy.\nHãy nhận xét về các thiết bị và cấu hình mạng sau:", "items": [{"text": "a) Các máy tính trong phòng máy có thể chia sẻ dữ liệu với nhau thông qua mạng LAN.", "ans": true}, {"text": "b) Nếu router bị ngắt kết nối với Internet, các máy tính trong phòng vẫn có thể chia sẻ tài liệu với nhau.", "ans": true}, {"text": "c) Việc sử dụng một switch trong mạng có thể giúp tăng hiệu quả kết nối giữa các máy tính so với việc chỉ sử dụng router.", "ans": true}, {"text": "d) Thêm một hub vào hệ thống mạng sẽ cải thiện tốc độ kết nối cho các máy tính trong phòng.", "ans": false}]}, {"context": "Tại văn phòng một công ty, có một mạng nội bộ với các đặc điểm sau:\nCó 20 máy tính được kết nối với một switch.\nSwitch được kết nối với một router để ra Internet.\nMột cáp Ethernet nối router với bộ phát Wi-Fi.\nHãy đánh giá những thông tin sau:", "items": [{"text": "a) Bộ switch chịu trách nhiệm phân phối dữ liệu giữa các máy tính trong văn phòng.", "ans": true}, {"text": "b) Nếu bộ phát Wi-Fi bị ngắt, các máy tính kết nối với switch vẫn có thể truy cập Internet.", "ans": true}, {"text": "c) Tất cả máy tính trong văn phòng phải kết nối qua bộ phát Wi-Fi để truy cập Internet.", "ans": false}, {"text": "d) Sử dụng thêm một router thay cho switch sẽ giúp mạng hoạt động nhanh hơn khi nhiều máy tính sử dụng cùng lúc.", "ans": false}]}, {"context": "Trong một trường học, có 8 phòng máy tính chuyên dụng, mỗi phòng có 3 máy tính để bàn, được kết nối với một hub trung tâm. Các phòng được kết nối với nhau thông qua một switch nằm trong tủ mạng chính.\nHãy đánh giá những nhận xét sau:", "items": [{"text": "a) Các phòng máy có thể chia sẻ dữ liệu với nhau qua mạng nội bộ nhờ switch trung tâm.", "ans": true}, {"text": "b) Sử dụng một hub để kết nối các máy tính trong mỗi phòng sẽ tiết kiệm chi phí hơn so với việc sử dụng một switch trong mỗi phòng.", "ans": true}, {"text": "c) Cấu trúc mạng trong trường học là cấu trúc hình sao, với switch là thiết bị trung tâm.", "ans": false}, {"text": "d) Nếu một hub trong một phòng bị hỏng, tất cả các máy tính trong phòng đó vẫn có thể kết nối với mạng.", "ans": false}]}, {"context": "Ban giám hiệu trường THPT XYZ yêu cầu tạo một thư mục LỚP HỌC cho phép nhóm GIÁO VIÊN có thể xem và chỉnh sửa nội dung bên trong. Nhân viên quản lí phòng hành chính đưa ra các phương án sau:", "items": [{"text": "a) Phân quyền Full Control cho nhóm người dùng GIÁO VIÊN.", "ans": true}, {"text": "b) Phân quyền Modify cho nhóm người dùng GIÁO VIÊN.", "ans": true}, {"text": "c) Phân quyền Read cho nhóm người dùng GIÁO VIÊN.", "ans": false}, {"text": "d) Phân quyền Write cho nhóm người dùng GIÁO VIÊN.", "ans": false}]}, {"context": "Ban giám hiệu trường THPT Lý Tự Trọng yêu cầu phòng hành chính tạo một thư mục DỰ ÁN để cho phép nhóm HỌC SINH có thể nộp bài tập và sửa đổi nội dung. Nhân viên quản lí phòng hành chính đưa ra các phương án sau:", "items": [{"text": "a) Phân quyền Full Control cho nhóm người dùng HỌC SINH.", "ans": true}, {"text": "b) Phân quyền Write cho nhóm người dùng HỌC SINH.", "ans": false}, {"text": "c) Phân quyền Read cho nhóm người dùng HỌC SINH.", "ans": false}, {"text": "d) Phân quyền Modify cho nhóm người dùng HỌC SINH.", "ans": true}]}, {"context": "Tại trường THPT Ngọc Lan, hệ thống mạng trong phòng thực hành được kết nối thông qua một switch trung tâm. Các máy tính trong phòng thực hành có thể chia sẻ tệp qua mạng LAN và truy cập Internet thông qua một router chính.\nHãy đánh giá những nhận xét sau:", "items": [{"text": "a) Thiết bị bắt buộc phải có để các máy tính trong phòng thực hành truy cập Internet là switch.", "ans": false}, {"text": "b) Các máy tính trong phòng thực hành có thể chia sẻ tệp với nhau qua mạng LAN mà không cần kết nối Internet.", "ans": true}, {"text": "c) Nếu switch bị ngắt, các máy tính sẽ không thể kết nối với nhau để chia sẻ tệp.", "ans": true}, {"text": "d) Sử dụng thêm một hub trong mạng sẽ cải thiện tốc độ kết nối giữa các máy tính so với việc chỉ sử dụng switch.", "ans": false}]}, {"context": "Tại văn phòng một công ty, hệ thống mạng nội bộ được thiết kế để các máy tính có thể truy cập vào một thư mục chung thông qua một switch. Máy tính có thể truy cập Internet qua một router kết nối với hệ thống mạng của toà nhà.\nHãy đánh giá những nhận xét sau:", "items": [{"text": "a) Để các máy tính truy cập Internet, phải có một router kết nối với hệ thống mạng.", "ans": true}, {"text": "b) Các máy tính có thể chia sẻ dữ liệu với nhau qua mạng LAN mà không cần có router.", "ans": true}, {"text": "c) Nếu thêm một switch vào mạng, tất cả máy tính sẽ truy cập Internet nhanh hơn.", "ans": false}, {"text": "d) Hệ thống mạng có thể được cải thiện bằng cách thay thế switch hiện tại bằng một hub.", "ans": false}]}, {"context": "Tại trường THPT Trần Phú, do nhu cầu mở rộng hệ thống mạng để phục vụ nhiều phòng học, nhà trường cần điều chỉnh lại thiết bị mạng hiện có như hình sau:\nHãy đánh giá những nhận định sau:", "items": [{"text": "a) Nên sử dụng thêm router để mở rộng mạng và cung cấp nhiều cổng kết nối hơn cho các máy tính trong phòng học.", "ans": false}, {"text": "b) Việc lắp thêm Access Point sẽ giúp tăng vùng phủ sóng Wi-Fi trong các phòng học có nhiều thiết bị di đÁộng.", "ans": true}, {"text": "c) Nếu modem hiện tại chỉ có chức năng cung cấp kết nối Internet thì việc thay modem bằng router sẽ giúp quản lí lưu lượng mạng và tăng cường bảo mật.", "ans": true}, {"text": "d) Việc lắp đặt thêm một modem song song với modem hiện tại sẽ giúp tăng cường tốc độ Internet.", "ans": false}]}, {"context": "Tại một trường đại học, hệ thống mạng hiện tại chỉ có một switch để kết nối các máy tính trong mạng nội bộ và một router để kết nối với Internet. Do nhu cầu phát triển, nhà trường muốn nâng cấp hệ thống mạng để đáp ứng tốt hơn cho giảng dạy trực tuyến và kết nối nhiều thiết bị. Hãy đánh giá những nhận định sau:", "items": [{"text": "a) Nên dùng thêm switch để mở rộng số lượng kết nối cho các phòng học có nhiều máy tính.", "ans": true}, {"text": "b) Lắp đặt thêm một Access Point sẽ cải thiện tốc độ truy cập Internet của tất cả các thiết bị trong mạng.", "ans": false}, {"text": "c) Thay router hiện tại bằng một router có băng thông cao hơn sẽ giúp mạng hoạt động hiệu quả hơn với nhiều thiết bị cùng kết nối.", "ans": true}, {"text": "d) Việc nâng cấp modem sẽ giúp tăng vùng phủ sóng Wi-Fi trong khuôn viên trường học.", "ans": false}]}, {"context": "Một văn phòng nhỏ với khoảng 15 máy tính được kết nối với nhau qua một switch duy nhất, nhưng không có kết nối Internet. Quản trị mạng muốn thiết lập một hệ thống để chia sẻ dữ liệu giữa các máy tính nội bộ. Sau đây là một số đề xuất để thực hiện:\nSử dụng một thiết bị NAS để lưu trữ và chia sẻ dữ liệu giữa các máy tính.\nSử dụng một máy chủ DHCP để cấp phát địa chỉ IP cho các thiết bị trong mạng nội bộ.\nThiết lập một tường lửa để bảo vệ hệ thống khỏi các truy cập trái phép từ ngoài.\nThiết lập các thiết bị mạng để tạo ra kết nối giữa các máy tính mà không cần kết nối Internet.\nHãy đánh giá những nhận xét sau về hệ thống mạng này:", "items": [{"text": "a) Thiết bị NAS sẽ cho phép các máy tính chia sẻ dữ liệu qua mạng cục bộ mà không cần kết nối Internet.", "ans": true}, {"text": "b) Máy chủ DHCP có thể cấp phát địa chỉ IP cho các thiết bị trong mạng nội bộ để chúng có thể liên lạc với nhau.", "ans": true}, {"text": "c) Tường lửa có thể bảo vệ mạng nội bộ khỏi các truy cập trái phép từ bên ngoài.", "ans": true}, {"text": "d) Switch có thể kết nối các thiết bị với nhau, nhưng không thể cung cấp chức năng chia sẻ dữ liệu giữa các máy tính mà không có phần mềm hỗ trợ.", "ans": false}]}, {"context": "Chị Lan cần tham gia một cuộc họp trực tuyến từ máy tính tại nhà nhưng Wi-Fi gia đình không ổn định và điện thoại của chị có kết nối 4G. Hãy đánh giá các phương án thực hiện sau đây của chị Lan:", "items": [{"text": "a) Kết nối máy tính với điện thoại qua cáp USB, bật tính năng chia sẻ mạng (USB Tethering) từ điện thoại để sử dụng mạng 4G.", "ans": true}, {"text": "b) Tắt máy tính và khởi động lại Wi-Fi, sau đó thử kết nối lại mạng trước khi tham gia cuộc họp.", "ans": false}, {"text": "c) Chuyển sang một phòng khác trong nhà để cải thiện tín hiệu Wi-Fi và tham gia họp.", "ans": false}, {"text": "d) Gọi cho nhà cung cấp dịch vụ Internet để báo sự cố Wi-Fi và đợi họ xử lí trước khi tham gia cuộc họp.", "ans": false}]}, {"context": "Trong một công tỉ quảng cáo, giám đốc sáng tạo yêu cầu chuyên viên CNTT tạo một thư mục để lưu trữ các Tài liệu chiến lược marketing và cho phép nhóm MARKETING truy cập để xem và đóng góp ý kiến. Các phương án chia sẻ mà chuyên viên CNTT có thể thực hiện gồm:", "items": [{"text": "a) Phân quyền Full Control cho nhóm người dùng Everyone.", "ans": true}, {"text": "b) Phân quyền Read cho nhóm người dùng Everyone.", "ans": true}, {"text": "c) Phân quyền Read cho nhóm người dùng MARKETING.", "ans": false}, {"text": "d) Phân quyền Change cho nhóm người dùng MARKETING.", "ans": false}]}, {"context": "Tại một công ti kiến trúc, phòng thiết kế có 30 máy tính để bàn (không hỗ trợ kết nối không dây) và được thiết lập thành một hệ thống mạng nội bộ với các đặc điểm sau:\nCác máy tính đều có thể chia sẻ dữ liệu với nhau và truy cập Internet.\nMột bộ phát Wi-Fi được lắp đặt để cung cấp kết nối cho các thiết bị di động trong phòng.\nTất cả các máy tính và bộ phát Wi-Fi đều được kết nối thông qua một switch.\nMột dây cáp mạng Internet được kết nối từ bộ định tuyến vào phòng thiết kế.\nSau đây là các nhận xét về hệ thống mạng này:", "items": [{"text": "a) Tất cả các máy tính trong phòng sử dụng cáp mạng để kết nối.", "ans": true}, {"text": "b) Nếu hệ thống không được kết nối Internet, mạng giữa các máy tính trong phòng sẽ trở thành mạng LAN.", "ans": true}, {"text": "c) Sử dụng hub sẽ hiệu quả hơn switch trong cấu hình này.", "ans": false}, {"text": "d) Dây cáp mạng Internet được kết nối trực tiếp với bộ phát Wi-Fi.", "ans": false}]}, {"context": "Một quán cà phê cung cấp Wi-Fi miễn phí cho khách hàng của mình. Mạng có các đặc điểm như sau:\nMột modem kết nối với nhà cung cấp dịch vụ Internet (ISP).\nModem được kết nối với một bộ phát Wi-Fi, phát sóng tín hiệu không dây cho toàn bộ quán cà phê.\nChủ quán cà phê muốn đảm bảo rằng chỉ những khách hàng được phép mới có thể truy cập Wi-Fi và đề xuất bật mã hoá WPA2 trên bộ phát.\nHãy đánh giá những nhận xét sau về hệ thống mạng này:", "items": [{"text": "a) Bộ phát Wi-Fi là một phần của mạng cục bộ (LAN).", "ans": true}, {"text": "b) Mã hoá WPA2 đảm bảo rằng người dùng trái phép không thể dễ dàng kết nối với mạng.", "ans": true}, {"text": "c) Modem gán địa chỉ IP cho các thiết bị kết nối với Wi-Fi.", "ans": false}, {"text": "d) Tất cả các thiết bị của khách hàng kết nối qua Wi-Fi đều là một phần của LAN nội bộ của quán cà phê.", "ans": true}]}, {"context": "Một văn phòng nhỏ thiết lập một mạng, trong đó 20 máy tính được kết nối với một switch duy nhất và switch này được kết nối với Internet thông qua một modem. Họ muốn đảm bảo rằng nhân viên có thể chia sẻ tệp nội bộ mà không cần sử dụng Internet. Quản trị mạng của văn phòng đề xuất thực hiện:\nCài đặt một máy chủ chia sẻ tệp để lưu trữ và chia sẻ tệp nội bộ.\nTriển khai quản lí địa chỉ IP bằng cách sử dụng máy chủ DHCP.\nSử dụng thiết bị lưu trữ gắn mạng (NAS) để lưu trữ tệp.\nHãy đánh giá những nhận xét sau về hệ thống mạng này:", "items": [{"text": "a) Thiết bị NAS sẽ cho phép nhân viên chia sẻ tệp qua mạng cục bộ.", "ans": true}, {"text": "b) Máy chủ DHCP là cần thiết để gán địa chỉ IP cho cả việc sử dụng mạng cục bộ và truy cập Internet.", "ans": false}, {"text": "c) Kết nối Internet là không cần thiết để chia sẻ tệp nội bộ giữa các máy tính trên cùng một switch.", "ans": true}, {"text": "d) Switch gán địa chỉ IP cho tất cả các thiết bị trên mạng.", "ans": false}]}]}, {"id": 3, "badge": "CHỦ ĐỀ 3", "title": "ĐẠO ĐỨC, PHÁP LUẬT VÀ VĂN HÓA TRONG MÔI TRƯỜNG SỐ", "theoryHtml": "\n          <h3>1. Ưu điểm và nhược điểm của giao tiếp trong không gian mạng</h3>\n          <ul>\n            <li><strong>Ưu điểm:</strong> Kết nối linh hoạt về thời gian và địa điểm, tiết kiệm chi phí, mở rộng giao lưu, đa dạng kênh trao đổi.</li>\n            <li><strong>Nhược điểm:</strong> Thiếu tín hiệu phi ngôn ngữ (nét mặt, cử chỉ, giọng điệu); rủi ro về quyền riêng tư, bảo mật tài khoản và thông tin sai lệch.</li>\n          </ul>\n          <h3>2. Ứng xử nhân văn và tuân thủ pháp luật số</h3>\n          <ul>\n            <li><strong>Tôn trọng &amp; Bảo vệ quyền riêng tư:</strong> Không chia sẻ hình ảnh, thông tin cá nhân của người khác khi chưa được đồng ý.</li>\n            <li><strong>Lịch sự &amp; Thấu hiểu:</strong> Dùng ngôn ngữ chuẩn mực, phản hồi bình tĩnh, hỗ trợ cộng đồng và tránh phát ngôn ác ý, kích động.</li>\n            <li><strong>Trách nhiệm thông tin &amp; Pháp luật:</strong> Kiểm chứng nguồn tin trước khi chia sẻ; tuân thủ Luật An ninh mạng, Luật An toàn thông tin mạng và quy định pháp luật liên quan.</li>\n          </ul>\n        ", "mcq": [{"q": "Trong quá trình trao đổi qua mạng, hành động nào sau đây là không đúng?", "opts": ["Sử dụng từ ngữ lịch sự, tôn trọng người khác.", "Đăng tải thông tin giả mạo để lừa gạt người khác.", "Tham gia thảo luận tích cực về các chủ đề xã hội.", "Góp ý mang tính xây dựng trong các cuộc trò chuyện trực tuyến."], "ans": 1}, {"q": "Những hành vi nào sau đây cần tránh khi trò chuyện trực tuyến?", "opts": ["Đưa ra những lời nhận xét ác ý về người khác.", "Chia sẻ thông tin hữu ích và hỗ trợ lẫn nhau.", "Tôn trọng ý kiến của người khác trong cuộc thảo luận.", "Phản hồi nhanh chóng và lịch sự đối với các tin nhắn."], "ans": 0}, {"q": "Trong giao tiếp trực tuyến, hành động nào là không phù hợp?", "opts": ["Đưa ra lời nói xúc phạm người khác trên mạng xã hội.", "Đưa ra ý kiến một cách tôn trọng và xây dựng.", "Bảo vệ quyền riêng tư của người khác trên mạng.", "Tham gia vào các hoạt động gây quỹ từ thiện trực tuyến."], "ans": 0}, {"q": "Hành vi nào sau đây không phù hợp với nguyên tắc ứng xử văn minh trên mạng xã hội?", "opts": ["Luôn thể hiện sự tôn trọng đối với ý kiến của người khác.", "Sử dụng ngôn ngữ xúc phạm và khiếm nhã.", "Góp ý tích cực và xây dựng trong các cuộc thảo luận.", "Tìm kiếm thông tin trước khi đưa ra nhận xét."], "ans": 1}, {"q": "Trong giao tiếp trực tuyến, hành động nào sau đây là không phù hợp?", "opts": ["Chia sẻ thông tin giả mạo để gây hoang mang cho người khác.", "Lắng nghe và tôn trọng ý kiến của người khác trong thảo luận.", "Phản hồi một cách lịch sự và hợp tác.", "Góp ý một cách nhẹ nhàng và xây dựng."], "ans": 0}, {"q": "Hành vi nào sau đây là không nên có khi tham gia các diễn đàn thảo luận trực tuyến?", "opts": ["Đưa ra lời khen ngợi hoặc nhận xét tích cực.", "Đưa ra nhận xét sau khi hiểu rõ vấn đề.", "Góp ý trên tinh thần xây dựng.", "Bình luận thiếu tính xây dựng và mang tính công kích."], "ans": 3}, {"q": "Khi tham gia không gian mạng, bạn cần thực hiện điều gì sau đây để bảo vệ thông tin cá nhân?", "opts": ["Cung cấp đầy đủ mọi thông tin cá nhân trên các trang mạng xã hội.", "Kiểm tra và thiết lập các tùy chọn quyển riêng tư trên tài khoản cá nhân.", "Chia sẻ mật khẩu tài khoản với nhiều người.", "Đăng tải mọi hoạt động cá nhân hằng ngày lên mạng xã hội."], "ans": 1}, {"q": "Hành động nào sau đây là không nên thực hiện khi trao đổi thông tin trên mạng?", "opts": ["Phản hồi nhanh chóng và lịch sự đối với các câu hỏi.", "Lắng nghe và tìm hiểu ý kiến khác trước khi nhận xét.", "Chia sẻ kinh nghiệm cá nhân với tinh thần hợp tác.", "Phê phán ý kiến của người khác một cách ác ý."], "ans": 3}, {"q": "Phương án nào sau đây nêu đúng lí do việc tuân thủ pháp luật Việt Nam về không gian mạng lại quan trọng đối với người dùng cá nhân?", "opts": ["Tuân thủ pháp luật giúp người dùng tránh các hình phạt và bảo vệ quyền lợi của mình trên không gian mạng.", "Tuân thủ pháp luật không liên quan đến việc bảo vệ thông tin cá nhân.", "Pháp luật chỉ áp dụng cho doanh nghiệp, không áp dụng cho cá nhân.", "Vi phạm pháp luật trên không gian mạng không gây hậu quả nghiêm trọng."], "ans": 0}, {"q": "Phương án nào sau đây nêu đúng lí do việc tôn trọng quyền riêng tư là một phần quan trọng của ứng xử nhân văn trong không gian mạng?", "opts": ["Vì chia sẻ thông tin cá nhân của người khác có thể giúp họ nổi tiếng hơn.", "Vì vi phạm quyền riêng tư có thể dẫn đến các hậu quả nghiêm trọng như mất lòng tin và tổn hại cảm xúc.", "Vì quyền riêng tư không liên quan đến việc giao tiếp trên không gian mạng.", "Vì thông tin cá nhân trên mạng luôn được bảo vệ và không ai có thể truy cập."], "ans": 1}, {"q": "Nhược điểm nào sau đây có thể ảnh hưởng đến sự hiệu quả của giao tiếp ảo?", "opts": ["Không có rào cản về ngôn ngữ trong giao tiếp.", "Dễ dàng truyền tải cảm xúc và tâm trạng thông qua tin nhắn.", "Thiếu sự giao tiếp phi ngôn ngữ như ánh mắt, cử chỉ.", "Luôn đảm bảo mọi thông tin được truyền đạt đầy đủ và rõ ràng."], "ans": 2}, {"q": "Hạn chế nào sau đây khiến giao tiếp trực tuyến trở nên không hiệu quả?", "opts": ["Không yêu cầu sự tương tác giữa các bên.", "Không có công cụ hỗ trợ giao tiếp đa dạng.", "Dễ dàng truyền tải thông điệp chính xác mà không có lỗi.", "Sự cố kĩ thuật như mất kết nối mạng."], "ans": 3}, {"q": "Phương án nào sau đây nêu ưu điểm lớn nhất của giao tiếp trong không gian mạng?", "opts": ["Tạo cơ hội cho mọi người thể hiện ý kiến mà không lo sợ phán xét.", "Dễ dàng hiểu rõ cảm xúc thật của người giao tiếp.", "Không phụ thuộc vào kết nối Internet.", "Giao tiếp trong thế giới ảo luôn chính xác và hiệu quả."], "ans": 0}, {"q": "Trường hợp nào sau đây không thể hiện tính nhân văn khi giao tiếp trong không gian mạng?", "opts": ["Chia sẻ một bài viết tích cực về việc giúp đỡ người nghèo.", "Sử dụng lời lẽ thô tục khi không đồng ý với người khác.", "Bình tĩnh lắng nghe quan điểm của đối phương dù không đồng ý.", "Gửi lời cảm ơn sau khi nhận được sự giúp đỡ từ người khác."], "ans": 1}, {"q": "Hành vi nào sau đây giúp duy trì tính nhân văn trong giao tiếp trên mạng xã hội?", "opts": ["Phê phán công khai sai lầm của người khác một cách nặng nề.", "Gửi lời động viên và chia sẻ với những người gặp khó khăn.", "Đăng tải thông tin không chính xác gây hiểu lầm cho cộng đồng.", "Lan truyền tin đồn mà không kiểm chứng sự thật."], "ans": 1}], "tf": [{"context": "Linh là học sinh lớp 12 và thích sử dụng mạng xã hội để chia sẻ hình ảnh và thông tin cá nhân. Trong một nhóm trực tuyến, Linh chia sẻ các bài viết về học tập và giao lưu với bạn bè. Gần đây, có người trong nhóm đã chia sẻ lại hình ảnh của Linh mà không xin phép và còn bình luận tiêu cực về bài viết của Linh.", "items": [{"text": "a) Việc chia sẻ hình ảnh cá nhân của Linh mà không có sự đồng ý có thể được coi là xâm phạm quyền riêng tư của cô ấy.", "ans": true}, {"text": "b)\tKhi Linh tham gia thảo luận trực tuyến, cô ấy nên tôn trọng ý kiến của người khác, ngay cả khi không đồng ý với quan điểm của họ.", "ans": true}, {"text": "c)\tViệc Linh sử dụng lời lẽ lịch sự và tôn trọng trong các bình luận có thể giúp tạo ra một môi trường giao tiếp nhân văn và tích cực trên không gian mạng.", "ans": true}, {"text": "d)\tNếu Linh gặp phải thông tin không đúng về mình trên mạng, cô ấy nên tìm cách phản hồi một cách bình tĩnh và lịch sự thay vì công kích người đăng thông tin đó.", "ans": true}]}, {"context": "Một cơn bão mạnh vừa đổ bộ vào miền Trung gây thiệt hại nghiêm trọng cho các tỉnh ven biển. Trên mạng xã hội, nhiều người dùng đăng tải hình ảnh và thông tin về thiệt hại, trong đó có một số thông tin chưa được kiểm chứng gây hoang mang trong cộng đồng.", "items": [{"text": "a)\tViệc lan truyền thông tin chưa kiểm chứng về thiệt hại do bão có thể gây hoang mang và khó khăn cho công tác cứu trợ.", "ans": true}, {"text": "b)\tNgười dùng mạng xã hội nên kiểm tra tính chính xác của thông tin trước khi chia sẻ để đảm bảo không gây hiểu lầm trong cộng đồng.", "ans": true}, {"text": "c)\tNếu mọi người chỉ chia sẻ những thông tin đã xác thực từ các nguồn uy tín, điều này sẽ giúp cộng đồng nhận thức đúng đắn hơn về tình hình bão.", "ans": true}, {"text": "d)\tNếu thấy một bài viết chứa thông tin sai lệch về cơn bão, người dùng nên báo cáo bài viết đó hoặc cung cấp thông tin chính xác để tránh gây hiểu nhầm.", "ans": true}]}]}, {"id": 4, "badge": "CHỦ ĐỀ 4", "title": "HƯỚNG NGHIỆP VỚI TIN HỌC", "theoryHtml": "\n          <h3>1. Nhóm nghề dịch vụ trong ngành CNTT</h3>\n          <ul>\n            <li><strong>Kĩ thuật viên sửa chữa và bảo trì máy tính:</strong> Cài đặt, bảo trì, sửa chữa phần cứng, thiết bị ngoại vi và khắc phục sự cố phần mềm, hệ điều hành.</li>\n            <li><strong>Chuyên viên đảm bảo an toàn thông tin:</strong> Đánh giá rủi ro, phát hiện lỗ hổng, triển khai biện pháp bảo vệ dữ liệu và hệ thống thông tin.</li>\n          </ul>\n          <h3>2. Nhóm nghề quản trị trong ngành CNTT</h3>\n          <ul>\n            <li><strong>Quản trị mạng và hệ thống:</strong> Cài đặt, cấu hình thiết bị mạng (Router, Switch, Firewall), quản lí địa chỉ IP/DNS, giám sát hiệu năng và xử lí sự cố hệ thống.</li>\n            <li><strong>Ngành đào tạo liên quan:</strong> Mạng máy tính và truyền thông dữ liệu, An toàn thông tin, Kĩ thuật máy tính, Khoa học máy tính, Hệ thống thông tin.</li>\n          </ul>\n          <h3>3. Định hướng tìm hiểu nghề nghiệp và ứng dụng CNTT</h3>\n          <ul>\n            <li>Đối chiếu thông tin từ nhiều nguồn uy tín, tham gia hội thảo nghề nghiệp và trau dồi cả kĩ năng chuyên môn lẫn kĩ năng giao tiếp, đạo đức nghề nghiệp.</li>\n            <li>Nhân lực CNTT đóng vai trò quan trọng trong giáo dục, y tế, tài chính - ngân hàng, sản xuất, thương mại điện tử và quản lí nhà nước.</li>\n          </ul>\n        ", "mcq": [{"q": "Phương án nào sau đây nêu đúng vai trò chính của một chuyên viên bảo mật hệ thống?", "opts": ["Cài đặt phần mềm cho các máy trạm.", "Giám sát và đánh giá các rủi ro bảo mật trong hệ thống.", "Xây dựng trang web cho doanh nghiệp.", "Lập kế hoạch dự án phát triển phần mềm."], "ans": 1}, {"q": "Công việc nào không phải là trách nhiệm của kĩ sư an toàn thông tin?", "opts": ["Phát triển và thực hiện các biện pháp bảo mật để bảo vệ dữ liệu và hệ thống thông tin.", "Kiểm tra, phân tích các lỗ hổng bảo mật và đề xuất các giải pháp khắc phục.", "Xây dựng và triển khai các ứng dụng phần mềm cho doanh nghiệp.", "Đào tạo nhân viên về các quy tắc và thực hành an toàn thông tin."], "ans": 2}, {"q": "Phương án nào sau đầy nêu đúng mục tiêu của phân tích thiết kế hệ thống?", "opts": ["Thiết kế các mô đun chức năng của hệ thống.", "Lập trình phần mềm.", "Cài đặt hệ thống bảo mật.", "Phân tích dữ liệu kinh doanh."], "ans": 0}, {"q": "Để trở thành một kĩ thuật viên sửa chữa và bảo trì máy tính chuyên nghiệp, người lao động cần phải có kiến thức và kĩ năng nào sau đây?", "opts": ["Kiến thức về cách phát triển phần mềm cho máy tính.", "Kĩ năng chẩn đoán và sửa chữa các lỗi phần cứng hiệụ quả.", "Am hiểu về marketing kĩ thuật số.", "Kĩ năng lập trình cho các ứng dụng di động."], "ans": 1}, {"q": "Phát biểu nào sau đây mô tả chính xác về nghề sửa chữa và bảo trì máy tính?", "opts": ["Cần phải sử dụng thành thạo tất cả các phần mềm ứng dụng thông dụng trên máy tính của người dùng.", "Không cần có kĩ năng giao tiếp.", "Cần có kiến thức về lập trình.", "Cần biết điều chỉnh và tối ưu hoá các thông số cấu hình cho hệ điều hành và các phần mềm ứng dụng."], "ans": 3}, {"q": "Khi phát triển một hệ thống thông tin mới, chuyên gia phân tích thiết kế hệ thống sẽ thực hiện công việc nào sau đây?", "opts": ["Thiết kế và phát triển giao diện cho trang web của công ti.", "Phân tích và lập kế hoạch cho hệ thống thông tin phù hợp với yêu cầu kinh doanh.", "Bảo trì các phần mềm hiện tại trong tổ chức.", "Phân tích dữ liệu để dự báo xu hướng tăng trưởng của công ti."], "ans": 1}, {"q": "Trong một trường học, nhiệm vụ nào sau đây là nhiệm vụ chính của kĩ thuật viên sửa chữa và bảo trì máy tính?", "opts": ["Lắp đặt các phần mềm quản lí học sinh cho giáo viên.", "Bảo trì và sửa chữa các máy tính trong phòng thực hành để học sinh sử dụng.", "Xây dựng các ứng dụng cho việc quản lí điểm số.", "Tổ chức các buổi hội thảo về an toàn thông tin cho học sinh."], "ans": 1}, {"q": "Trong một Công ti công nghệ, nhiệm vụ nào sau đây là trọng tâm của một kĩ sư quản trị mạng?", "opts": ["Triển khai các biện pháp bảo mật để ngăn chặn các cuộc tấn công của tin tặc.", "Lắp đặt phần cứng và phần mềm cho toàn bộ hệ thống mạng của tổ chức.", "Thiết kế các hệ thống quản lí CSDL để bảo vệ thông tin quan trọng của công ti.", "Khảo sát và phân tích nhu cầu CNTT của tổ chức."], "ans": 1}, {"q": "Ngành học nào có liên quan đến nhóm nghề quản trị mạng ở các bậc học tiếp theo?", "opts": ["Khoa học máy tính.", "Công nghệ phần mềm.", "Kĩ thuật mạng máy tính.", "Hệ thống thông tin."], "ans": 2}, {"q": "Nhiệm vụ nào sau đây không thuộc về chuyên gia bảo mật thông tin?", "opts": ["Phát triển các chiến lược bảo vệ dữ liệu cho doanh nghiệp.", "Tạo ra các ứng dụng di động an toàn.", "Giám sát hệ thống để phát hiện các hoạt động đáng ngờ.", "Tổ chức các cuộc họp về chính sách bảo mật với nhân viên."], "ans": 1}, {"q": "Phát biểu nào sau đây nêu đúng nguyên nhân làm tăng nhu cầu nhân lực trong lĩnh vực Phân tích dữ liệu?", "opts": ["Khối lượng dữ liệu khổng lồ từ các nguồn khác nhaụ đang được tạo ra hằng ngày, tạo ra nhu cầu cần phải phân tích để đưa ra quyết định.", "Các công cụ phân tích dữ liệu đang trở nên phổ biến hơn, khiến cho nhiều người có thể tham gia vào lĩnh vực này mà không cần chuyên môn cao.", "Do sự phát triển của AI, nhiều doanh nghiệp cần nhân lực có khả năng phân tích dữ liệu để tối ưu hoá quy trình và nâng cao hiệu suất.", "Nhu cầu hiểu biết về dữ liệu ngày càng trở nên quan trọng, nhưng việc đào tạo không theo kịp sự phát triển của thị trường."], "ans": 0}, {"q": "Khi tham gia các buổi hội thảo về nghề nghiệp trong lĩnh vực CNTT, mục tiêu nào cần được chú trọng hàng đầu?", "opts": ["Tìm kiếm thông tin về các công ti nổi bật.", "Kết nối với các chuyên gia và những người đã làm trong ngành.", "Tham gia vào các hoạt động giải trí và giải thưởng.", "Thu thập các tài liệu quảng cáo từ các công ti tham gia."], "ans": 1}, {"q": "Công việc nào sau đây thuộc trách nhiệm của người làm nghề sửa chữa và bảo trì máy tính?", "opts": ["Lập trình để phát triển phần mềm quản lí nhân sự cho tổ chức.", "Xác định nguyên nhân gây ra lỗi do một linh kiện trong máy tính bị hỏng.", "Thiết lập hệ thống bảo mật cho tổ chức.", "Theo dõi và giám sát các thao tác truy cập trái phép vào dữ liệu của tổ chức."], "ans": 1}, {"q": "Khi một công ti công nghệ đang tìm kiếm nhân viên bảo mật hệ thống thông tin, yếu tố nào là quan trọng nhất trong quá trình tuyển dụng?", "opts": ["Kinh nghiệm trong lĩnh vực không liên quan.", "Kiến thức về các phương pháp tấn công mạng và kĩ năng phản ứng nhanh.", "Chỉ cần có bằng cấp không cần thiết trong ngành công nghệ.", "Sự am hiểu về các ngành nghề khác trong CNTT"], "ans": 1}, {"q": "Một trường học đang tìm kiếm nhân lực để đảm bảo rằng tất cả máy tính trong phòng thực hành luôn hoạt động tốt và có thể nhanh chóng khắc phục sự cố khi phát sinh. Nhân lực trong nhóm nghề nào sau đây đáp ứng được yêu cầu này?", "opts": ["Sửa chữa và bảo trì máy tính.", "Quản trị mạng.", "Phát triển phần mềm.", "Bảo mật hệ thống thông tin."], "ans": 0}, {"q": "Trong lĩnh vực Sửa chữa và bảo trì máy tính, vai trò chính của kĩ thuật viên là gì?", "opts": ["Xây dựng CSDL.", "Phân tích dữ liệu.", "Sửa chữa và bảo trì phần cứng máy tính.", "Phát triển ứng dụng di động."], "ans": 2}, {"q": "Bảo mật hệ thống thông tin đóng vai trò như thế nào trong doanh nghiệp?", "opts": ["Bảo vệ thông tin cá nhân của nhân viên.", "Ngăn chặn các cuộc tấn công mạng.", "Tăng cường tương tác trực tuyến.", "Quản lí hệ thống máy chủ."], "ans": 1}, {"q": "Phương án nào sau đây là kĩ năng không cần thiết đối với nhân lực trong nghề bảo mật hệ thống thông tin?", "opts": ["Kĩ năng phát hiện và phòng ngừa các cuộc tấn công mạng.", "Kĩ năng phân tích và đánh giá các rủi ro bảo mật.", "Kĩ năng phân tích dữ liệu và phát hiện lỗ hổng bảo mật.", "Kĩ năng phân tích và quản trị CSDL."], "ans": 3}, {"q": "Nhu cầu nhân lực của xã hội trong hiện tại và tưong lai gần về nhóm nghề Bảo mật hệ thống thông tin là gì?", "opts": ["Giảm dần do sự phát triển của công nghệ tự động hoá.", "Tăng cao do nguy cơ tấn công mạng ngày càng gia tăng.", "Ổn định với nhu cầu hiện tại và không có xu hướng thay đổi trong tương lai.", "Giảm do chuyển sang các nghề khác như quản lí dữ liệu, lập trình hệ thống,..."], "ans": 1}, {"q": "Tinh huống nào sau đây mô tả không chính xác về ứng dụng của công nghệ thông tin trong các lĩnh vực khác nhau của đời sống?", "opts": ["Trong lĩnh vực y tế, các hệ thống thông tin y tế điện tử có thể lưu trữ và chia sẻ thông tin bệnh án của bệnh nhân giữa các cơ sở y tế khác nhau.", "Trong lĩnh vực giáo dục, các nên tảng học trực tuyên có thê cung câp tài liệu học tập và bài giảng trực tuyến cho học sinh.", "Trong lĩnh vực tài chính, công nghệ blockchain có thể được sử dụng để tăng cường tính bảo mật và minh bạch trong giao dịch tiền điện tử và chứng khoán.", "Trong lĩnh vực xây dựng, công nghệ thông tin không thể sử dụng để mô phỏng và thiết kế các dự án xây dựng trước khi thực hiện thực tế."], "ans": 3}], "tf": [{"context": "Trong thời đại số hoá, thông tin về ngành nghề CNTT ngày càng trở nên phong phú và đa dạng. Nhiều bạn trẻ đang tìm kiếm thông tin để định hướng cho tương lai nghề nghiệp của mình. Tuy nhiên, không phải mọi nguồn thông tin đều đáng tin cậy và việc chia sẻ thông tin nghề nghiệp cần phải được xem xét kĩ lưỡng.\nHãy nhận định tính đúng hoặc sai của các phát biểu sau về việc tìm kiếm thông tin nghề nghiệp trong lĩnh vực CNTT", "items": [{"text": "a) Tất cả thông tin về nghề nghiệp trong lĩnh vực CNTT trên Internet đều đáng tin cậy.", "ans": false}, {"text": "b) Chia sẻ thông tin nghề nghiệp của người khác mà không có sự đồng ý là hành vi không đúng mực.", "ans": true}, {"text": "c) Cần kiểm tra nhiều nguồn khác nhau trước khi đưa ra quyết định nghề nghiệp.", "ans": true}, {"text": "d) Việc tham gia các hội thảo nghề nghiệp có thể giúp mở rộng kiến thức và mối quan hệ trong ngành CNTT", "ans": false}]}, {"context": "Trong bối cảnh ngày càng nhiều doanh nghiệp sử dụng dữ liệu lớn để đưa ra quyết định, vai trò của chuyên viên phân tích dữ liệu trở nên quan trọng hơn bao giờ hết. Những người làm trong lĩnh vực này cần có khả năng không chỉ về kĩ thuật mà còn về tư duy phân tích.\nHãy nhận định tính đúng hoặc sai của các phát biểu sau về vai trò của chuyên viên phân tích dữ liệu.", "items": [{"text": "a) Chuyên viên phân tích dữ liệu chỉ cần có kĩ năng lập trình mà không cần hiểu biết về lĩnh vực kinh doanh.", "ans": false}, {"text": "b) Việc phân tích dữ liệu không chỉ giúp tối ưu hoá quy trình mà còn dự đoán XU hướng thị trường..", "ans": true}, {"text": "c) Chuyên viên phần tích dữ liệu cần có khả năng giao tiếp hiệu quả để trình bày kết quả phân tích.", "ans": true}, {"text": "d) Dữ liệu từ các nguồn không chính thống có thể sử dụng để đưa ra quyết định mà không cần kiểm tra.", "ans": false}]}, {"context": "Trong lĩnh vực sửa chữa và bảo trì máy tính, các kĩ thuật viên phải đối mặt với nhiều tình huống phức tạp, từ các lỗi phần mềm đơn giản cho đến những sự cố phần cứng nghiêm trọng. Họ cần phải áp dụng các phương pháp phân tích vấn đề và sử dụng công cụ chuyên môn để xác định nguyên nhân và đưa ra giải pháp phù hợp, đồng thời tuân thủ các tiêu chuẩn an toàn và bảo mật thông tin.\nHãy nhận định tính đúng hoặc sai của các phát biểu sau về nghề sửa chữa và bảo trì máy tính.", "items": [{"text": "a) Kĩ thuật viên có thể bỏ qua các bước kiểm tra ban đầu nếu họ đã có kinh nghiệm lâu năm trong nghề.", "ans": false}, {"text": "b) Kiến thức về hệ điều hành và phần mềm ứng dụng là cần thiết để đảm bảo sửa chữa hiệu quả các thiết bị máy tính hiện đại.", "ans": true}, {"text": "c) Việc ghi lại các thông tin và lịch sử sửà chữa của thiết bị là không quan trọng trong quy trình bảo trì.", "ans": false}, {"text": "d) Kĩ thuật viên sửa chữa máy tính cần có khả năng phân tích và đưa ra các giải pháp sáng tạo để khắc phục sự cố.", "ans": true}]}, {"context": "Với sự gia tăng đáng kể của các mối đe doạ an ninh mạng, vai trò của các chuyên gia an ninh mạng trở nên thiết yếu trong việc bảo vệ thông tin và hệ thống của tổ chức. Họ cần phải nắm vững các kĩ thuật tấn công cũng như các biện pháp phòng ngừa hiệu quả.\nHãy nhận định tính đúng hoặc sai của các phát biểu sau về vai trò của chuyên gia an ninh mạng.", "items": [{"text": "a) Chuyên gia an ninh mạng không cần thiết phải biết đến các loại phần mềm độc hại.", "ans": false}, {"text": "b) Việc phát hiện và phản ứng nhanh với các sự cố an ninh là một phần quan trọng trong công việc của chuyên gia an ninh mạng.", "ans": true}, {"text": "c) Kiến thức về luật pháp liên quan đến an ninh mạng không quan trọng đối với chuyên gia.", "ans": false}, {"text": "d) Chuyên gia an ninh mạng cần liên tục cập nhật kiến thức để đối phó với các mối đe doạ mới.", "ans": true}]}, {"context": "Sự phát triển nhanh chóng của công nghệ, cùng với sự chuyển đổi số mạnh mẽ trong các lĩnh vực kinh tế, đã dẫn đến nhu cầu gia tăng nhân lực có kĩ năng cao trong các nhóm ngành CNTT, từ phát triển phần mềm, an ninh mạng cho đến phân tích dữ liệu và AI. Trong bối cảnh đó, các tổ chức đang tìm kiếm những ứng viên có khả năng thích ứng nhanh với các công nghệ mới và có kiến thức đa dạng để đáp ứng yêu cầu ngày càng cao của thị trường.\nHãy nhận định tính đúng hoặc sai của các phát biểu sau về nhu cầu nhân lực trong các nhóm ngành CNTT", "items": [{"text": "a) Nhu cầu nhân lực trong ngành CNTT chỉ tập trung vào phát triển phần mềm.", "ans": false}, {"text": "b) Chỉ có những người có trình độ đại học mới có thể đáp ứng nhu cầu nhân lực trong ngành CNTT", "ans": false}, {"text": "c) Các kĩ năng như an ninh mạng và phân tích dữ liệu đang ngày càng trở nên quan trọng trong thị trường lao động.", "ans": true}, {"text": "d) Nhu cầu về nhân lực CNTT có thể thay đổi theo sự phát triển của công nghệ và xu hướng thị trường.", "ans": true}]}]}, {"id": 5, "badge": "CHỦ ĐỀ 5", "title": "SỬ DỤNG PHẦN MỀM TẠO TRANG WEB", "theoryHtml": "\n          <h3>1. Phần mềm tạo trang web và quy trình chuẩn bị</h3>\n          <ul>\n            <li><strong>Trực tuyến:</strong> Google Sites, Wix (không cần cài đặt phần mềm, hỗ trợ cộng tác nhóm và lưu trữ trên đám mây).</li>\n            <li><strong>Ngoại tuyến:</strong> Adobe Dreamweaver (cài đặt trên máy tính, làm việc trực tiếp với mã nguồn và thiết kế).</li>\n            <li><strong>Quy trình chuẩn bị:</strong> Xác định mục tiêu/đối tượng người dùng → Định hình ý tưởng, dàn ý nội dung, bảng màu, phông chữ → Chuẩn bị tư liệu (văn bản, ảnh, video, biểu tượng) → Lựa chọn công cụ phù hợp.</li>\n          </ul>\n          <h3>2. Cấu trúc trang web, nhúng nội dung và xuất bản</h3>\n          <ul>\n            <li><strong>Các thành phần chính:</strong> Đầu trang (<em>Header</em> - logo, tên trang, thanh điều hướng), thân trang (<em>Body</em> - nội dung, văn bản, ảnh, băng chuyển ảnh, video/bản đồ/biểu mẫu nhúng), chân trang (<em>Footer</em> - bản quyền, liên hệ, thông tin bổ sung).</li>\n            <li><strong>Kiểm tra và xuất bản:</strong> Dùng chế độ xem trước (<em>Preview</em>) trên các kích thước màn hình trước khi xuất bản (<em>Publish</em>) và phân quyền chia sẻ.</li>\n          </ul>\n        ", "mcq": [{"q": "Phần mềm trực tuyến để tạo trang web là:", "opts": ["Google Sites.", "Adobe Dreamweaver.", "Microsoft Word.", "Photoshop."], "ans": 0}, {"q": "Phương án nào sau đây nêu đúng số thành phần chính của một trang web đầy đủ?", "opts": ["1.", "2.", "3.", "4."], "ans": 2}, {"q": "Phần mềm nào sau đây yêu cầu cài đặt trên máy tính để sử dụng?", "opts": ["Wix.", "Google Sites.", "Adobe Dreamweaver.", "WordPress."], "ans": 1}, {"q": "Khi muốn thêm một biểu mẫu từ Google Forms vào trang web trong Google Sites, người dùng cần thực hiện thao tác nào?", "opts": ["Chọn Image từ bảng chọn Insert và tải lên biểu mẫu.", "Chọn Embed từ bảng chọn Insert và dán URL của biểu mẫu vào.", "Chọn Text box từ bảng chọn Insert và nhập nội dung của biểu mẫu.", "Chọn File từ bảng chọn Insert và tải lên tệp biểu mẫu."], "ans": 2}, {"q": "Khi tạo trang web, thành phần nào sau đây có vai trò cung cấp thông tin chung và điều hướng người dùng?", "opts": ["Phần thân trang (body).", "Phần đầu trang (header).", "Phần chân trang (footer).", "Phần biểu mẫu (form section)."], "ans": 1}, {"q": "Khi thiết kế một trang web, việc chọn bảng màu và phông chữ thuộc về bước nào trong quá trình xây dựng?", "opts": ["Chuẩn bị tư liệu và lựa chọn phần mềm.", "Định hình ý tưởng.", "Xây dựng thiết kế.", "Tạo nội dung cho trang web."], "ans": 1}, {"q": "Khi muốn kiểm tra trang web của mình hiển thị trên các thiết bị khác nhau, người dùng cần làm gì trong Google Sites?", "opts": ["Nháy chuột vào nút Edit để chỉnh sửa lại nội dung.", "Nháy chuột vào nút Preview để xem trước trang web.", "Xuất bản trang web ngay lập tức.", "Chọn Share để chia sẻ với người khác."], "ans": 2}, {"q": "Phương án nào sau đây nêu đúng lí do việc thêm thanh điều hướng (navigation bar) vào trang web là quan trọng?", "opts": ["Giúp trang web tải nhanh hơn.", "Giúp người dùng dễ dàng di chuyển giữa các trang khác nhau trên website.", "Làm cho trang web có giao diện đẹp hơn.", "Tăng thứ hạng trang web trên công cụ tìm kiếm."], "ans": 1}, {"q": "Khi sử dụng Google Sites để tạo một trang con trong trang chủ, thao tác nào sau đây là đúng?\nB\nThành phần nào sau đây không là thành phần cơ bản của một trang web?", "opts": ["Đầu trang (Header) để hiển thị tên trang và logo.", "Thân trang (Body) chứa nội dung chính như văn bản, hình ảnh, và video.", "Nháy chuột vào tên trang chủ → Nhân đôi trang → Nhập tên trang con.", "Nháy chuột vào tên trang chủ → Đặt làm trang chính → Nhập tên trang con."], "ans": 1}, {"q": "Trong một website, phát biểu nào sau đây không đúng về mối quan hệ giữa website và các trang web trong đó?", "opts": ["Một website có thể chứa nhiều trang web liên kết với nhau.", "Mỗi trang web trong một website đều phải có tên miền riêng.", "Chân trang (Footer) để cung cấp thông tin liên hệ và bản quyền.", "Phần thiết lập (Settings) để tuỳ chỉnh màu và phông chữ."], "ans": 3}, {"q": "Trong quá trình tạo trang web, thành phần nào sau đây không có trong phần chân trang (footer)?", "opts": ["Thông tin liên hệ hoặc địa chỉ thư điện tử.", "Các liên kết đến mạng xã hội của trang web.", "Một trang web là thành phần nhỏ trong tổng thể của một website.", "Tất cả các trang web trong một website đều có địa chỉ URL riêng biệt."], "ans": 1}, {"q": "Khi sử dụng phần mềm tạo trang web, chức năng nào giúp xem trước cách trang web hiển thị trang trên các thiết bị khác nhau?", "opts": ["Publish.", "Insert.", "Preview.", "Share."], "ans": 3}, {"q": "Phát biểu nào sau đây là sai về băng chuyển hình ảnh (image carousel) hoặc bộ sưu tập hình ảnh trên trang web?", "opts": ["Băng chuyển hình ảnh cho phép người dùng cuộn qua nhiều hình ảnh mà không cần phải tải lại trang.", "Bộ sưu tập hình ảnh có thể chứa các bức ảnh từ nhiều nguồn khác nhau và có thể được sắp xếp theo thứ tự tuỳ chỉnh.", "Băng chuyển hình ảnh chỉ có thể hiển thị hình ảnh mà không thể bao gồm video hoặc âm thanh.", "Băng chuyển hình ảnh giúp thu hút sự chú ý của người dùng bằng cách tạo hiệu ứng chuyển động và tương tác."], "ans": 2}, {"q": "Phát biểu nào sau đây sai về thanh điều hướng?", "opts": ["Thanh điều hướng giúp người dùng dễ dàng chuyển đến các trang khác nhau trên website.", "Thanh điều hướng có thể được tuỳ chỉnh vị trí hiển thị trên trang web.", "Mọi trang web bắt buộc phải có thanh điều hướng để người dùng truy cập được các trang con.", "Nội dung trên thanh điều hướng có thể bao gồm các liên kết tới trang con, trang chuyên mục, hoặc các tài nguyên ngoài website."], "ans": 2}, {"q": "Thứ tự đúng cho các bước trên trong quy trình tạo một trang web là:", "opts": ["(1) → (2) → (3) → (4) → (5)", "(2) → (1) → (3) → (5) → (4)", "(3) → (1) → (2) → (4) → (5)", "(2) → (3) → (1) → (4) → (5)"], "ans": 2}, {"q": "Phần nào sau đây thường có trong phần đầu trang (header) của một trang web?", "opts": ["Logo, tên trang, thanh điều hướng.", "Nội dung chính và các khối văn bản.", "Thông tin bản quyền và liên kết mạng xã hội.", "Ứng dụng nhúng và biểu mẫu nhập liệu."], "ans": 3}, {"q": "Khi thiết kế trang web bằng Google Sites, nội dung nào sau đây sai về tính năng chia sẻ?", "opts": ["Người dùng có thể chia sẻ quyền chỉnh sửa trang web với người khác.", "Người tạo trang web có thể giới hạn quyền xem đối với một số người dùng cụ thể.", "Mọi người được chia sẻ quyền chỉnh sửa đều có thể thay đổi giao diện và nội dung của trang web.", "Sau khi chia sẻ quyền xem, người dùng được chia sẻ có thể tự ý thay đổi trang web."], "ans": 0}, {"q": "Phương án nào sau đây nêu đúng địa chỉ truy cập của một trang web?", "opts": ["IP.", "URL.", "Favicon.", "Tab."], "ans": 3}, {"q": "Trong khi thiết kế trang web, thường có các chế độ xem trước nào sau đây?", "opts": ["Xem trên máy tính, xem trên điện thoại di động, xem trên máy tính bảng.", "Xem theo ngữ cảnh, xem chi tiết, xem tóm tắt.", "Xem động, xem tĩnh, xem 3D.", "Xem thiết kế, xem thực tế, xem tối ưu hoá."], "ans": 1}, {"q": "Khi thiết kế trang web và muốn hiển thị bản đồ Google Maps trên trang web. Ý kiến nào sau đây là sai?", "opts": ["Có thể sử dụng mã nhúng (embed) từ Google Maps để hiển thị bản đồ.", "Bản đồ Google Maps cung cấp chỉ dẫn về vị trí cho người dùng.", "Người thiết kế có thể tải xuống bản đồ và chèn trực tiếp vào trang web mà không cần mã nhúng.", "Có thể điều chỉnh kích thước và vị trí bản đồ trên trang web sau khi nhúng."], "ans": 0}, {"q": "Phát biểu nào sau đây là sai khi nói về việc chèn hình ảnh vào trang web?", "opts": ["Có thể chèn vào trang web các hình ảnh đã được lưu trữ trong máy tính hoặc từ các nguồn khác trên Internet.", "Các hình ảnh được chèn vào trang web có thể được điều chỉnh kích thước và vị trí sao cho phù hợp.", "Nếu ảnh nguồn có độ phân giải thấp, việc thu nhỏ kích thước hiển thị của ảnh sẽ giúp ảnh trở nên rõ nét hơn.", "Băng chuyển hình ảnh (Image carousel) cho phép hiển thị nhiều hình ảnh và video cùng lúc."], "ans": 2}, {"q": "Khi nhúng video từ YouTube vào trang web, cần chú ý đến vấn đề nào sau đây?", "opts": ["Đảm bảo video có độ phân giải cao để hình ảnh sắc nét.", "Kiểm tra quyền sử dụng video và bản quyền của nội dung.", "Chọn kích thước video phù hợp với thiết kế của trang web.", "Chỉ cần xem xét nội dung video mà không cần quan tâm đến bản quyền."], "ans": 2}, {"q": "Phần nào sau đây của trang web chứa thông tin về bản quyền và bảo mật?", "opts": ["Phần đầu trang.", "Phần thân trang.", "Phần chân trang.", "Phần thông báo."], "ans": 1}, {"q": "Phương án nào sau đây nêu đúng mục đích của favicon trong một trang web?", "opts": ["Hiển thị logo đầy đủ của trang web.", "Tạo hình đại diện nhỏ trên tab trình duyệt.", "Liên kết đến trang mạng xã hội.", "Cung cấp thông tin bản quyền."], "ans": 2}, {"q": "Lí do nào sau đây giải thích đúng việc phần thân trang thường được chia thành các khối hình chữ nhật?", "opts": ["Để hiển thị nhiều nội dung cùng lúc.", "Để phân biệt rõ các phần chức năng.", "Để bố cục nội dung gọn gàng, dễ theo dõi.", "Để tăng tốc độ tải trang."], "ans": 1}, {"q": "Phần mở rộng tệp nào sau đây không phải là định dạng hình ảnh có thể được sử dụng trong khi tạo trang web?", "opts": [".png.", ".jpg.", ".gif.", ".docx."], "ans": 2}, {"q": "Một học sinh đang thực hành thiết kế trang web về thời tiết. Thành phần nào sau đây của trang web nên chứa các ứng dụng nhúng như dự báo thời tiết?", "opts": ["Phần đầu trang.", "Phần thông báo.", "Phần thân trang.", "Phần chân trang."], "ans": 3}, {"q": "Một trang web thương mại điện tử cần hiển thị thông tin về chính sách bảo mật. Thành phần nào sau đây của trang web phù hợp để đặt thông tin này?", "opts": ["Phần đầu trang.", "Phần thân trang.", "Phần chân trang.", "Phần thông báo."], "ans": 2}, {"q": "Một giáo viên muốn tạo trang web cho nhóm học sinh cộng tác từ xa, giáo viên nên chọn phần mềm nào sau đây?", "opts": ["Adobe Dreamweaver.", "Google Sites.", "Photoshop.", "Visual Studio Code."], "ans": 2}, {"q": "Khi tối ưu hoá trang web để tải nhanh hơn trên các thiết bị di động, yếu tố nào sau đây cần được chú ý?", "opts": ["Màu sắc và phông chữ.", "Độ dài của văn bản.", "Loại trình duyệt sử dụng.", "Kích thước và định dạng của hình ảnh."], "ans": 1}, {"q": "Trong trường hợp trang web cần nhiều hình ảnh và video nhúng từ nguồn bên ngoài, việc nào sau đây là nên làm để tối ưu hoá trải nghiệm người dùng?", "opts": ["Tải trực tiếp tất cả hình ảnh và video từ máy tính lên trang web.", "Nhúng các nội dung từ nguồn bên ngoài để giảm dung lượng tải trang.", "Chèn tất cả hình ảnh vào phần chân trang để không làm nặng trang.", "Sử dụng phông chữ lớn hơn để bù đắp cho việc chậm tải hình ảnh."], "ans": 3}, {"q": "Một nhóm học sinh cần tạo trang web để tổ chức một sự kiện thể thao. Khi nào việc sử dụng biểu mẫu Google Forms là thích hợp?", "opts": ["Khi muốn tạo một bảng thông báo về lịch trình sự kiện trên trang web.", "Khi cần trình bày hình ảnh và video của sự kiện một cách hấp dẫn.", "Khi cần thu thập thông tin đăng kí tham gia sự kiện từ các bạn học sinh.", "Khi chỉ muốn chia sẻ thông tin sự kiện mà không cần phản hồi từ người xem."], "ans": 1}, {"q": "Trong quá trình thiết kế trang web trên Google Sites, yếu tố nào sau đây sai khi thêm hình ảnh vào trang?", "opts": ["Có thể thêm hình ảnh từ Google Drive hoặc tải trực tiếp từ máy tính.", "Có thể điều chỉnh kích thước hình ảnh để phù hợp với bố cục trang web.", "Hình ảnh trên trang web sẽ tự động thay đổi kích thước để hiển thị tốt nhất trên các thiết bị khác nhau.", "Hình ảnh được nhúng từ Google Photos không thể thay đổi kích thước hoặc di chuyển vị trí trên trang."], "ans": 2}], "tf": [{"context": "Một nhóm học sinh muốn thiết kế trang web một cách dễ dàng mà không cần kiến thức lập trình phức tạp. Trong quá trình làm việc, nhóm xác định các mục tiêu và tìm hiểu sở thích của người dùng trước khi bắt tay vào thiết kế.\nNhóm học sinh đó có các nhận định như sau:", "items": [{"text": "a) Google Sites cho phép người dùng tạo trang web mà không cần cài đặt phần mềm.", "ans": true}, {"text": "b) Có thể bắt đầu thiết kế trang web mà không cần xác định mục đích.", "ans": false}, {"text": "c) Phần mềm Google Sites yêu cầu kiến thức lập trình cao để sử dụng hiệu quả.", "ans": false}, {"text": "d) Cần chuẩn bị các tư liệu như hình ảnh và văn bản trước khi thiết kế.", "ans": true}]}, {"context": "Trong một buổi học về việc thêm nội dung vào trang web, học sinh được yêu cầu nhúng video từ YouTube, tạo biểu mẫu thu thập thông tin và cách sắp xếp hình ảnh thành băng chuyển để tạo sự hấp dẫn cho người dùng.\nNhóm học sinh đó có những nhận định như sau:", "items": [{"text": "a) Không thể nhúng video từ YouTube vào trang web tạo bằng Google Sites.", "ans": false}, {"text": "b) Việc thêm biểu mẫu vào trang web giúp thu thập thông tin từ người dùng.", "ans": true}, {"text": "c) Có thể sắp xếp hình ảnh thành băng chuyển để tăng tính tương tác.", "ans": true}, {"text": "d) Biểu mẫu không cần thiết phải được tuỳ chỉnh trước khi nhúng vào trang web.", "ans": false}]}, {"context": "Một câu lạc bộ sinh viên tại một trường đại học định tạo trang web để giới thiệu các hoạt động và sự kiện của câu lạc bộ. Các thành viên trong câu lạc bộ thảo luận về cách xác định ý tưởng cho trang web, thiết kế bố cục và lựa chọn nội dung để thể hiện tính chất năng động và sáng tạo của mình.\nHọ đưa ra các nhận định như sau:", "items": [{"text": "a) Việc xác định mục đích và đối tượng người dùng là bước quan trọng trước khi thiết kế trang web.", "ans": true}, {"text": "b) Nội dung trên trang web không cần phù hợp với sở thích của thành viên câu lạc bộ.", "ans": false}, {"text": "c) Thiết kế bố cục không ảnh hưởng đến cách người dùng tương tác với trang web.", "ans": false}, {"text": "d) Các thành viên có thể sử dụng hình ảnh và video để nội dung trở nên sinh động hơn.", "ans": true}]}, {"context": "Giáo viên môn Mĩ thuật giao cho học sinh dự án tạo trang web giới thiệu tác phẩm nghệ thuật của họ. Học sinh cần suy nghĩ về cách tổ chức nội dung, bao gồm việc trình bày các tác phẩm và thông tin về quá trình sáng tác.\nCác học sinh đưa ra nhận định như sau:", "items": [{"text": "a) Phần đầu trang chỉ cần chứa tên tác phẩm mà không cần thêm thông tin gì khác.", "ans": true}, {"text": "b) Nội dung trên trang web có thể bao gồm hình ảnh của các tác phẩm nghệ thuật và mô tả ngắn gọn về từng tác phẩm.", "ans": false}, {"text": "c) Chân trang không cần thiết vì nó không cung cấp thông tin quan trọng.", "ans": true}, {"text": "d) Sắp xếp nội dung theo một trình tự hợp lí sẽ giúp người xem dễ dàng theo dõi hơn.", "ans": true}]}, {"context": "Trong một khoá học về CNTT, sinh viên được yêu cầu tạo một trang web cá nhân để thể hiện sở thích và kĩ năng của mình. Họ cần thảo luận về các bước cần thiết để xây dựng trang web và các yếu tố cần thiết để thu hút người xem.\nMột số ý kiến đưa ra như sau:", "items": [{"text": "a) Việc thu thập tư liệu như hình ảnh và văn bản là một bước quan trọng trong quá trình tạo trang web.", "ans": true}, {"text": "b) Sinh viên có thể bỏ qua bước xem trước trang web trước khi xuất bản.", "ans": false}, {"text": "c) Xem trước trang web chỉ cần thực hiện sau khi hoàn tất việc thiết kế nội dung.", "ans": true}, {"text": "d) Sử dụng biểu mẫu và video có thể giúp người dùng tương tác nhiều hơn với trang web.", "ans": false}]}, {"context": "Một nhóm sinh viên đại học định tạo một trang web chia sẻ kiến thức về lập trình. Họ muốn tổ chức nội dung sao cho dễ hiểu và thu hút được nhiều người dùng mới.\nMột số ý kiến được đưa ra như sau:", "items": [{"text": "a) Nên xây dựng dàn ý nội dung và bố cục trang web trước khi bắt tay vào thiết kế.", "ans": true}, {"text": "b) Sử dụng màu sắc và phông chữ không ảnh hưởng đến trải nghiệm của người dùng.", "ans": true}, {"text": "c) Tạo một phần chân trang với thông tin liên hệ là không cần thiết.", "ans": false}, {"text": "d) Sử dụng hình ảnh minh hoạ trong bài viết sẽ giúp người dùng dễ hiểu hơn.", "ans": true}]}, {"context": "Một công ti khởi nghiệp trong lĩnh vực công nghệ muốn phát triển một trang web để giới thiệu sản phẩm và dịch vụ của mình. Đội ngũ marketing của công ti đang thảo luận về cách xây dựng trang web hiệu quả.\nMột số ý kiến được đưa ra như sau:", "items": [{"text": "a) Việc xác định đối tượng khách hàng mục tiêu là bước quan trọng trong quá trình thiết kế trang web.", "ans": true}, {"text": "b) Các thành viên trong đội ngũ có thể tự do chọn màu sắc mà không cần quan tâm đến thương hiệu của công ti.", "ans": false}, {"text": "c) Trang web cần có thông tin liên lạc rõ ràng để khách hàng dễ dàng liên hệ với công ti.", "ans": true}, {"text": "d) Nội dung trên trang web không cần phải được cập nhật thường xuyên.", "ans": true}]}, {"context": "Một nhóm sinh viên đang chuẩn bị cho buổi thuyết trình về dự án công nghệ của họ. Họ định tạo một trang web để giới thiệu dự án và thu hút nhà đầu tư.\nMột số ý kiến được đưa ra như sau:", "items": [{"text": "a) Các sinh viên cần phải chuẩn bị nội dung và thiết kế trang web trước khi thuyết trình.", "ans": true}, {"text": "b) Việc tạo trang web là không cần thiết nếu họ đã có một bản trình bày trên PowerPoint.", "ans": false}, {"text": "c) Sử dụng biểu đồ và đồ thị trong trang web có thể giúp làm rõ các thông tin phức tạp.", "ans": false}, {"text": "d) Trang web có thể không cần có phần chân trang chứa thông tin về nhóm phát triển.", "ans": true}]}, {"context": "Một nhóm tình nguyện viên đang xây dựng một trang web để hỗ trợ các hoạt động từ thiện. Họ quyết định những video về các hoạt động, bản đồ để chỉ dẫn địa điểm sự kiện và biểu mẫu quyên góp.\nMột số ý kiến được đưa ra như sau:", "items": [{"text": "a) Nhúng video về các hoạt động từ thiện có thể tạo cảm hứng cho người xem.", "ans": true}, {"text": "b) Việc nhúng bản đồ để hướng dẫn đến địa điểm sự kiện là không cần thiết nếu có thông tin chi tiết.", "ans": false}, {"text": "c) Biểu mẫu quyên góp giúp dễ dàng thu thập thông tin từ những người muốn hỗ trợ.", "ans": true}, {"text": "d) Các video và bản đồ không cần phải được cập nhật thường xuyên trên trang web.", "ans": true}]}, {"context": "Một nhóm học sinh trung học đang thực hiện dự án tạo trang web để quảng bá các hoạt động bảo vệ môi trường. Họ định sử dụng các công cụ để nhúng video giáo dục, bản đồ các khu vực ô nhiễm và biểu mẫu đăng kí tình nguyện.\nMột số ý kiến được đưa ra như sau:", "items": [{"text": "a) Nhúng video giáo dục về bảo vệ môi trường sẽ thu hút sự chú ý của người xem.", "ans": true}, {"text": "b) Việc thêm bản đồ cho thấy các khu vực ô nhiễm sẽ không hữu ích vì mọi người đã biết rõ về vấn đề này.", "ans": true}, {"text": "c) Biểu mẫu đăng kí tình nguyện giúp nhóm thu thập thông tin từ những người muốn tham gia vào các hoạt động.", "ans": false}, {"text": "d) Nội dung video và bản đồ không cần phải được cập nhật nếu các hoạt động diễn ra định kì.", "ans": true}]}, {"context": "Một tổ chức phi lợi nhuận muốn xây dựng một trang web để nâng cao nhận thức về các vấn đề xã hội. Họ mong muốn cung cấp thông tin chi tiết về các hoạt động và dự án mà tổ chức đang thực hiện.\nMột số ý kiến được đưa ra như sau:", "items": [{"text": "a) Tổ chức cần xác định rõ đối tượng mục tiêu của trang web trước khi bắt đầu thiết kế.", "ans": true}, {"text": "b) Nội dung trên trang web không cần phải được cấu trúc một cách rõ ràng và hợp lí.", "ans": false}, {"text": "c) Việc nhúng video về các hoạt động xã hội có thể giúp tăng cường sự tương tác với người dùng. d) Các liên kết đến mạng xã hội không cần được thêm vào trang web.", "ans": true}]}, {"context": "Học sinh một lớp thực hiện dự án về du lịch và muốn tạo một trang web để giới thiệu các điểm du lịch nổi tiếng. Các bạn quyết định sử dụng các công cụ để nhúng video, bản đồ và biểu mẫu trên trang web của mình.\nMột số ý kiến được đưa ra như sau:", "items": [{"text": "a) Nhúng video giới thiệu các điểm du lịch sẽ giúp tăng cường sự hấp dẫn của trang web.", "ans": true}, {"text": "b) Việc nhúng bản đồ để chỉ dẫn vị trí các điểm du lịch là không cần thiết.", "ans": true}, {"text": "c) Biểu mẫu thu thập ý kiến từ người dùng có thể giúp lớp học hiểu thêm về sở thích của khách du lịch.", "ans": true}, {"text": "d) Trang web không cần có thông tin liên hệ nếu có biểu mẫu phản hồi.", "ans": false}]}, {"context": "Một nhóm sinh viên đang phát triển trang web cho một sự kiện thể thao lớn. Họ muốn tích hợp video highlight, bản đồ địa điểm sự kiện và biểu mẫu đăng kí tham gia.\nMột số ý kiến được đưa ra như sau:", "items": [{"text": "a) Nhúng video highlight sẽ giúp người dùng dễ dàng hiểu được nội dung của sự kiện.", "ans": true}, {"text": "b) Bản đồ địa điểm sự kiện không cần phải rõ ràng vì mọi người đã quen với khu vực đó.", "ans": false}, {"text": "c) Biểu mẫu đăng kí tham gia giúp tổ chức sự kiện nắm được số lượng người tham gia dự kiến.", "ans": true}, {"text": "d) Không cần cập nhật thông tin trên trang web về sự kiện nếu mọi thứ đã lên kế hoạch.", "ans": true}]}, {"context": "Một nhóm sinh viên đang tham gia vào một cuộc thi thiết kế trang web để quảng bá các sản phẩm địa phương. Họ đã thảo luận về các yếu tố quan trọng trong quá trình tạo trang web. Sau đây là một số ý kiến của nhóm:", "items": [{"text": "a) Sử dụng phần mềm tạo trang web có thể giúp tiết kiệm thời gian mà không cần kĩ năng lập trình phức tạp.", "ans": false}, {"text": "b) Xác định đối tượng mục tiêu là bước quan trọng đầu tiên trước khi phát triển nội dung.", "ans": true}, {"text": "c) Việc thiết kế cấu trúc nội dung nên được thực hiện trước khi chọn màu chữ và phông chữ.", "ans": true}, {"text": "d) Sau khi xuất bản, việc cập nhật thường xuyên nội dung là không cần thiết nếu trang web hoạt động tốt.", "ans": true}]}, {"context": "Một nhóm sinh viên đang thực hiện dự án nhóm về cách sử dụng phần mềm tạo trang web để xây dựng một trang web giới thiệu về sự kiện văn hoá ở trường. Họ đã trao đổi về các khía cạnh cần lưu ý trong quá trình này. Sau đây là một số ý kiến của nhóm:", "items": [{"text": "a) Giao diện người dùng nên được thiết kế để dễ dàng điều hướng cho người truy cập.", "ans": true}, {"text": "b) Phân tích các đối thủ cạnh tranh không cần thiết cho việc phát triển trang web.", "ans": false}, {"text": "c) Nội dung video phải được tối ưu hoá để tải nhanh trên trang web.", "ans": true}, {"text": "d) Việc sử dụng các biểu mẫu liên hệ là không cần thiết trên trang web sự kiện.", "ans": true}]}, {"context": "Một nhóm tình nguyện viên đang chuẩn bị cho một chương trình hỗ trợ cộng đồng về giáo dục. Họ muốn xây dựng một trang web để cung cấp thông tin về các hoạt động, tài liệu học tập và ghi nhận đăng kí tham gia. Trong một cuộc họp, nhóm đã đưa ra một số ý kiến như sau:", "items": [{"text": "a) Trang chủ của website nên có một biểu ngữ lớn với tên chương trình và hình ảnh đại diện để tạo sự thu hút.", "ans": true}, {"text": "b) Tài liệu học tập cần phải được tải lên dưới dạng tệp PDF để người dùng dễ tải về.", "ans": true}, {"text": "c) Không cần thiết cập nhật thông tin thường xuyên, vì chương trình chỉ diễn ra một lần.", "ans": false}, {"text": "d) Cần tạo một trang riêng để ghi nhận ý kiến phản hồi từ người tham gia sau khi chương trình kết thúc.", "ans": true}]}, {"context": "Một doanh nghiệp nhỏ chuyên sản xuất sản phẩm chăm sóc sức khoẻ tự nhiên muốn xây dựng một trang web để quảng bá và bán sản phẩm của mình. Đội ngũ marketing đã thảo luận và đưa ra một số đề xuất như sau:", "items": [{"text": "a) Trang web cần có một phần mô tả chi tiết về nguồn gốc và quy trình sản xuất các sản phẩm để tạo niềm tin cho khách hàng.", "ans": false}, {"text": "b) Không cần thiết phải có chức năng mua hàng trực tuyến, khách hàng có thể gọi điện để đặt hàng.", "ans": true}, {"text": "c) Để tăng cường sự tương tác, nên có một phần blog để chia sẻ kiến thức về chăm sóc sức khoẻ và sản phẩm.", "ans": true}, {"text": "d) Cần sử dụng hình ảnh sản phẩm chất lượng cao và chú thích để thu hút sự chú ý của khách hàng.", "ans": true}]}, {"context": "Một tổ chức phi lợi nhuận muốn xây dựng một trang web để quảng bá các chương trình bảo vệ môi trường mà họ đang triển khai. Họ cần một trang web giúp thu hút sự tham gia của cộng đồng và cung cấp thông tin về cách thức đóng góp. Trong một cuộc họp, nhóm đã bàn luận và đưa ra những ý kiến như sau:", "items": [{"text": "a) Các phần mềm tạo website miễn phí không cho phép thiết kế giao diện đẹp mắt với màu sắc và hình ảnh sinh động để thu hút người xem.", "ans": false}, {"text": "b) Trang web nên có một phần hướng dẫn cụ thể về các cách mà người dùng có thể tham gia hoặc đóng góp cho các chương trình bảo vệ môi trường.", "ans": true}, {"text": "c) Để tạo một trang báo cáo tiến độ các chương trình, cần sử dụng tính năng chèn biểu đồ hoặc đồ thị để trực quan hoá dữ liệu.", "ans": true}, {"text": "d) Nên có một khu vực để đăng tải các bài viết, tin tức mới nhất liên quan đến hoạt động bảo vệ môi trường, giúp người xem cập nhật thông tin thường xuyên.", "ans": true}]}, {"context": "Một học sinh đang học cách sử dụng phần mềm tạo trang web để thiết kế một blog cá nhân. Sau đây là một số nhận định của học sinh đó về quá trình này.", "items": [{"text": "a) Việc tạo trang web không cần thiết phải có kiến thức lập trình.", "ans": true}, {"text": "b) Cần làm rõ mục đích và đối tượng người dùng trước khi bắt đầu.", "ans": true}, {"text": "c) Phác thảo giao diện là công việc đầu tiên trong quá trình thiết kế.", "ans": false}, {"text": "d) Cập nhật nội dung là bước không cần thiết sau khi xuất bản trang web.", "ans": true}]}]}, {"id": 6, "badge": "CHỦ ĐỀ 6", "title": "TẠO TRANG WEB VỚI HTML VÀ CSS", "theoryHtml": "\n          <h3>1. Ngôn ngữ đánh dấu siêu văn bản (HTML)</h3>\n          <ul>\n            <li><strong>Cấu trúc tài liệu HTML5:</strong> Khai báo <code>&lt;!DOCTYPE html&gt;</code>, phần tử gốc <code>&lt;html&gt;</code> gồm <code>&lt;head&gt;</code> (<code>&lt;title&gt;</code>, <code>&lt;meta&gt;</code>, <code>&lt;style&gt;</code>, <code>&lt;link&gt;</code>) và <code>&lt;body&gt;</code> (nội dung hiển thị).</li>\n            <li><strong>Định dạng văn bản, danh sách và bảng:</strong> Tiêu đề <code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code>, đoạn văn <code>&lt;p&gt;</code>, ngắt dòng <code>&lt;br&gt;</code>, in đậm <code>&lt;strong&gt;</code>/<code>&lt;b&gt;</code>, in nghiêng <code>&lt;em&gt;</code>/<code>&lt;i&gt;</code>, chỉ số <code>&lt;sub&gt;</code>/<code>&lt;sup&gt;</code>; danh sách <code>&lt;ul&gt;</code>/<code>&lt;ol&gt;</code>/<code>&lt;li&gt;</code>; bảng <code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code>, <code>&lt;td&gt;</code> với <code>colspan</code>, <code>rowspan</code>.</li>\n            <li><strong>Liên kết, đa phương tiện, khung nhúng và biểu mẫu:</strong> <code>&lt;a href=\"...\"&gt;</code>, <code>&lt;img src=\"...\" alt=\"...\"&gt;</code>, <code>&lt;audio&gt;</code>, <code>&lt;video controls&gt;</code>, <code>&lt;iframe&gt;</code>, <code>&lt;form&gt;</code> với <code>&lt;input&gt;</code> (<code>text</code>, <code>password</code>, <code>radio</code>, <code>checkbox</code>, <code>submit</code>), <code>&lt;select&gt;</code>, <code>&lt;textarea&gt;</code>.</li>\n          </ul>\n          <h3>2. Định kiểu trang web với CSS và độ ưu tiên bộ chọn</h3>\n          <ul>\n            <li><strong>Ba cách áp dụng CSS:</strong> Nội tuyến (thuộc tính <code>style</code>), nội bộ (thẻ <code>&lt;style&gt;</code> trong <code>&lt;head&gt;</code>), liên kết ngoài (tệp <code>.css</code> qua <code>&lt;link rel=\"stylesheet\" href=\"...\"&gt;</code>).</li>\n            <li><strong>Mô hình hộp (Box Model) &amp; Thuộc tính:</strong> Gồm nội dung, vùng đệm (<code>padding</code>), đường viền (<code>border</code>) và lề ngoài (<code>margin</code>). Thứ tự 4 giá trị viết tắt là <em>trên – phải – dưới – trái</em>.</li>\n            <li><strong>Độ ưu tiên bộ chọn:</strong> <code>!important</code> &gt; Inline &gt; ID (<code>#id</code>) &gt; Class (<code>.class</code>) &gt; Thẻ/phần tử (<code>p</code>, <code>h1</code>). Khi độ ưu tiên bằng nhau, quy tắc viết sau đè quy tắc viết trước.</li>\n          </ul>\n        ", "mcq": [{"q": "Phương án nào sau đây chỉ ra đúng cụm từ viết tắt của từ HTML?", "opts": ["HyperText Markup Language.", "Home Testing Mixed Language.", "Home Typing Modern Language.", "Hot Typing Markup Language."], "ans": 0}, {"q": "Thẻ <meta> nằm trong phần tử nào sau đây?", "opts": ["<body>", "<footer>", "<head>", "<div>"], "ans": 2}, {"q": "Trong HTML, thẻ <h1> đến <h6> có chức năng nào sau đây?", "opts": ["Định dạng tiêu đề.", "Định dạng đoạn văn.", "Tạo danh sách.", "Chèn hình ảnh."], "ans": 0}, {"q": "Trong một trang web tin tức, cần nhấn mạnh nội dung quan trọng trong các bài viết bằng cách in đậm. Thẻ HTML nào sau đây nên được sử dụng để định dạng nội dung đó?", "opts": ["<b>", "<i>", "<strong>", "<mark>"], "ans": 1}, {"q": "Cho đoạn mã HTML sau:\n<html>\n<head>\n<title>Trang chủ</title>\n</head>\n<body>\n<h2>Xin chào!</h1>\n</body>\n</html>\nPhát biểu nào sau đây nêu đúng lỗi của đoạn mã trên?", "opts": ["Thẻ <title> phải đặt trong thẻ <body>.", "Thẻ đóng của thẻ <h2> không đúng.", "Thiếu thẻ đóng cho thẻ <head>.", "Thẻ <body> khai báo thừa."], "ans": 2}, {"q": "Thuộc tính nào sau đây của thẻ <table> được dùng để gộp cột trong bảng HTML?", "opts": ["colspan.", "rowspan.", "merge.", "align."], "ans": 0}, {"q": "Thẻ nào sau đây được sử dụng để tạo liên kết trong HTML?", "opts": ["<link>", "<a>", "<href>", "<url>"], "ans": 0}, {"q": "Để tạo liên kết từ một hình ảnh đến một trang khác, mã HTML nào sau đây là đúng?", "opts": ["<img href=\"https://example.com\" src=\"image.jpg\">", "<a src=\"image.jpg\" href=\"https://example.com\"></a>", "<a href=\"https://example.com\"><img src=\"image.jpg\"></a>", "<img src=\"https://example.com\" href=\"image.jpg\">"], "ans": 0}, {"q": "Phương án nào sau đây là chức năng của thuộc tính alt của thẻ <img>?", "opts": ["Hiển thị văn bản thay thế khi hình ảnh không tải được.", "Đặt đường dẫn đến hình ảnh.", "Thay đổi kích thước hình ảnh.", "Định dạng màu nền của hình ảnh."], "ans": 1}, {"q": "Đoạn mã HTML <img src=\"image.jpg\" alt=\"Ảnh mô tả\" width=\"500\"> có lỗi nào sau đây?", "opts": ["Thiếu thẻ đóng cho thẻ <img>.", "Thuộc tính width không hợp lệ.", "Thiếu thuộc tính height cho thẻ <img>.", "Không có lỗi nào trong đoạn mã này."], "ans": 1}, {"q": "Đặc tính list-style-type trong thuộc tính style có thể nhận những giá trị nào sau đây trong HTML?", "opts": ["disc, circle.", "number, bullet.", "arrow, square.", "dot, none."], "ans": 1}, {"q": "Trang web cần thêm biểu mẫu liên hệ, trong đó ô \"Nhập số điện thoại\" chỉ chấp nhận các kí tự số. Mã HTML nào sau đây là đúng để đáp ứng yêu cầu này?", "opts": ["<input type=\"number\" placeholder=\"Nhập số điện thoại\">", "<input type=\"text\" placeholder=\"Nhập số điện thoại\">", "<input type=\"tel\" placeholder=\"Nhập số điện thoại\">", "<input type=\"phone\" placeholder=\"Nhập số điện thoại\">"], "ans": 1}, {"q": "Phương án nào sau đây nêu đúng vai trò quan trọng của CSS trong việc thiết kế giao diện của một trang web?", "opts": ["Giúp tăng tốc độ tải và cải thiện hiệu suất hiển thị của trang web.", "Cho phép định nghĩa định dạng một lần và áp dụng nhiều lần trên các phần tử.", "Thay đổi hoặc chỉnh sửa nội dung của các đoạn văn bản trên trang web.", "Xác định cấu trúc và tổ chức nội dung HTML của trang web."], "ans": 1}, {"q": "Một người muốn định dạng tiêu đề trong trang web bằng cách thiết lập cùng lúc kiểu chữ, cỡ chữ và màu chữ. Thuộc tính CSS nào sau đây được sử dụng để đặt tất cả các thuộc tính liên quan đến phông chữ trong một lệnh duy nhất?", "opts": ["font.", "font-family.", "font-size.", "font-style."], "ans": 0}, {"q": "Để áp dụng một quy tắc CSS cho tất cả các phần tử <p> và <span> trong tài liệu HTML, đoạn mã CSS nào sau đây là chính xác?", "opts": ["p, span { font-size: 16px; }", "p span { font-size: 16px; }", "p span { font-size: 16px; }", "p + span { font-size: 16px; }"], "ans": 1}, {"q": "Phương án nào sau đây là đúng ý nghĩa của khai báo margin: 5px 15px 30px 40px;?", "opts": ["Lề trên 5px, lề bên trái 15px, lề dưới 30px và lề bên phải 40px.", "Lề tất cả các phía đều là 5px.", "Lề trên 40px, lề bên phải 30px, lề dưới 15px và lề bên trái 5px.", "Lề trên 5px, lề bên phải 15px, lề dưới 30px và lề bên trái 40px."], "ans": 3}, {"q": "Một người thiết kế trang web và muốn văn bản bên trong thẻ <p> có phông \"Times New Roman\" và chữ màu đen. Câu lệnh CSS nào sau đây thực hiện đúng yêu cầu này?", "opts": ["p { font: \"Times New Roman\"; text-color: black; }", "p { font-family: \"Times New Roman\"; color: black; }", "p { font-family: \"Times New Roman\"; font-color: black; }", "p { font: \"Times New Roman\"; color: black; }"], "ans": 0}, {"q": "Nếu muốn áp dụng quy tắc chung cho các phần tử <h2> trong một trang nhưng không áp dụng cho các trang khác, bạn nên sử dụng bộ chọn nào?", "opts": ["Bộ chọn toàn cầu.", "Bộ chọn id.", "Bộ chọn lớp.", "Bộ chọn phần tử."], "ans": 1}, {"q": "Cho bộ chọn CSS sau đây được khai báo trong thẻ <style> của một trang HTML.\nheader {\nbackground-color: lightgray;\ntext-align: center;\npadding: 20px;}\nPhương án nào sau đây mô tả đúng phạm vi áp dụng của bộ chọn này?", "opts": ["Tất cả các phần tử có thuộc tính class là \"header\".", "Tất cả các phần tử có định danh (id) là \"header\".", "Tất cả các phần tử <header> trong trang web.", "Tất cả các phần tử có tên là \"header\"."], "ans": 1}, {"q": "Phát biểu nào sau đây đúng về độ ưu tiên của bộ chọn trong CSS?", "opts": ["Bộ chọn id có độ ưu tiên cao hơn bộ chọn phần tử.", "Bộ chọn phần tử luôn có độ ưu tiên cao nhất.", "Bộ chọn lớp có độ ưu tiên cao hơn bộ chọn id.", "Tất cả các bộ chọn đều có độ ưu tiên như nhau."], "ans": 1}], "tf": [{"context": "Cho tệp HTML có nội dung như sau:\n<!DOCTYPE html>\n<html>\n<head>\n<title>Trang thông tin sinh viên</title>\n</head>\n<body>\n<h2>Danh sách sinh viên</h2>\n<ul>\n<li>Nguyễn Văn A</li>\n<li>Trần Thị B</li>\n</ul>\n</body>\n</html>\nSau đây là các nhận định về tệp HTML trên:", "items": [{"text": "a) Thẻ <title> xác định tiêu đề cho trang thông tin sinh viên.", "ans": true}, {"text": "b) Thẻ <h2> được sử dụng để tạo tiêu đề cho danh sách sinh viên.", "ans": true}, {"text": "c) Thẻ <ul> được sử dụng để tạo danh sách có thứ tự.", "ans": false}, {"text": "d) Tệp HTML này không có phần tử con nào trong <body>.", "ans": false}]}, {"context": "Tệp contact.html có câu lệnh như sau:\n<a href=\"mailto:sinhvien@example.com\">Gửi email cho sinh viên</a>\nSau đây là các nhận định về câu lệnh trên:", "items": [{"text": "a) Câu lệnh tạo liên kết đến địa chỉ thư điện tử sinhvien@example.com.", "ans": true}, {"text": "b) Khi nháy chuột vào liên kết, một trang web sẽ mở ra để soạn thư điện tử.", "ans": false}, {"text": "c) Liên kết này sẽ mở ứng dụng thư điện tử mặc định trên máy tính của người dùng.", "ans": true}, {"text": "d) Thuộc tính href có thể chứa thông tin khác địa chỉ thư điện tử.", "ans": false}]}, {"context": "Trong một tệp HTML có câu lệnh sau:\n<img src=\"images/photo.jpg\" alt=\"Hình ảnh minh hoạ\" width=\"300\" height=\"200\">\nSau đây là các nhận định về câu lệnh trên:", "items": [{"text": "a) Thẻ <img> được sử dụng để hiển thị hình ảnh trên trang web.", "ans": true}, {"text": "b) Thuộc tính alt giúp hiển thị thông báo \"Hình ảnh minh hoạ\" khi hình ảnh không thể hiển thị.", "ans": false}, {"text": "c) Kích thước của hình ảnh sẽ tự động điều chỉnh theo kích thước màn hình.", "ans": true}, {"text": "d) Tệp hình ảnh \"photo.jpg\" được lưu trong thư mục \"images\".", "ans": true}]}, {"context": "Khi được yêu cầu tạo một danh sách tài liệu học tập gồm hai danh sách con (tài liệu học trực tuyến và tài liệu thực hành), một học sinh đã viết đoạn mã HTML để thu được kết quả hiển thị như sau:\n1. Tài liệu học trực tuyến\n•\tTài liệu học lí thuyết\n•\tTài liệu video\n•\tTài liệu bài tập\n2. Tài liệu thực hành\n•\tTài liệu thí nghiệm\n•\tTài liệu dự án\n•\tTài liệu báo cáo\nSau đây là một số nhận định về đoạn mã HTML đó:", "items": [{"text": "a) Cần sử dụng thẻ <ol> cho danh sách được đánh số và thẻ <ul> cho danh sách con.", "ans": true}, {"text": "b) Các thẻ <li> phải được đặt bên trong thẻ <ol> và <ul>.", "ans": false}, {"text": "c) Nếu thay thẻ <ul> bằng <ol>, ở danh sách con các mục sẽ được đánh số thay vì dấu chấm.", "ans": true}, {"text": "d) Thẻ <ol> bắt buộc phải có thuộc tính type=\"1\" để có thể hiển thị số thứ tự.", "ans": false}]}, {"context": "Trong một tệp HTML có câu lệnh:\n<a href=\"https://www.example.com\" target=\"_blank\">Truy cập trang web</a>\nSau đây là một số nhận định về câu lệnh trên:", "items": [{"text": "a) Thẻ <a> được sử dụng để tạo liên kết từ trang web hiện tại đến một trang web khác.", "ans": true}, {"text": "b) Khi nháy chuột vào liên kết, trang web sẽ mở trong cùng một tab.", "ans": false}, {"text": "c) Thuộc tính target=\"_blank\" sẽ mở trang web trong một tab mới.", "ans": true}, {"text": "d) Cụm từ \"Truy cập trang web\" sẽ không hiển thị trên trang web hiện tại.", "ans": true}]}, {"context": "Giáo viên môn Tin học lớp 12 đưa ra đoạn mã HTML như sau:\n<ul style='list-style-type:circle'>\n<li>Điểm nổi bật 1</li>\n<li>Điểm nổi bật 2</li>\n<li>Điểm nổi bật 3</li>\n</ul>\nMột học sinh nhận xét về đoạn mã này:", "items": [{"text": "a) Kí hiệu đầu dòng cho mỗi mục là hình tròn.", "ans": true}, {"text": "b) Danh sách này có tổng cộng 3 mục.", "ans": true}]}, {"context": "c) Nếu thay circle bằng number trong thuộc tính style, các mục sẽ hiển thị dưới dạng số thứ tự. \nd) Nếu sử dụng thẻ <ul> thay cho <ol> thì danh sách này được đánh số thứ tự.\nKhi được yêu cầu tạo trang web giới thiệu các món ăn đặc sản của Hà Nội, một học sinh đã sử dụng thẻ HTML để định dạng văn bản và tạo danh sách các món ăn như sau:\n<dl>\n<dt><b>Phở</b></dt>\n<dd>Món ăn truyền thống nổi tiếng của Hà Nội, bao gồm bánh phở, nước dùng và thịt bò hoặc thịt gà.</dd>\n<dt><i>Bún chả</i></dt>\n<dd>Món bún kèm chả nướng, ăn cùng nước mắm chua ngọt và rau sống.</dd>\n<dt><u>Bánh cuốn</u></dt>\n<dd>Bánh tráng mỏng được cuốn với nhân thịt và mộc nhĩ, ăn kèm với nước mắm và chả.</dd>\n</dl>\nSau đây là một số nhận định về đoạn mã trên:", "items": [{"text": "a) Thẻ <dl> được dùng để tạo danh sách mô tả, trong đó mỗi mục có một tiêu đề được tạo bởi thẻ <dt>.", "ans": true}, {"text": "b) Thẻ <b> được sử dụng để định dạng in đậm tên món ăn trong phần tiêu đề của danh sách mô tả.", "ans": false}, {"text": "c) Thẻ <dd> được dùng để mô tả chi tiết và nó phải đặt bên trong thẻ <ul>.", "ans": true}, {"text": "d) Nếu thay thế thẻ <b> bằng thẻ <ul>, nội dung sẽ được hiển thị dưới dạng danh sách không có thứ tự.", "ans": true}]}, {"context": "Có một danh sách hiển thị trên trang web như sau:\nBước 1: Chuẩn bị tài liệu\nBước 2: Tổ chức lớp học\nBước 3: Triển khai hoạt động\nMột học sinh nêu ý kiến về mã HTML trong trường hợp này:", "items": [{"text": "a) Danh sách trên là danh sách không có thứ tự.", "ans": true}, {"text": "b) Danh sách này được khai báo bằng thẻ <ol>.", "ans": false}, {"text": "c) Mỗi mục trong danh sách này được tạo bằng thẻ <li>.", "ans": true}, {"text": "d) Nếu thêm thuộc tính type='disc' vào thẻ <ul>, danh sách sẽ hiển thị với kí tự đầu dòng là hình tròn.", "ans": false}]}, {"context": "Khi được yêu cầu viết đoạn mã HTML để được kết quả như hình sau:\n1. Danh sách sách\n• Sách giáo khoa\n• Sách tham khảo\n• Sách truyện\n2. Danh sách tài liệu tham khảo\n• Tài liệu 1\n• Tài liệu 2\n• Tài liệu 3\nMột học sinh đã đưa ra phân tích đoạn mã HTML của trang web này như sau:", "items": [{"text": "a) Cần sử dụng thẻ <ul> để nhóm các mục chính và thẻ <ol> để liệt kê các mục con.", "ans": true}, {"text": "b) Thẻ <ul> không thể có thuộc tính list-style-type.", "ans": true}, {"text": "c) Các mục trong thẻ <ul> được tạo bằng thẻ <li>.", "ans": false}, {"text": "d) Nếu sử dụng thuộc tính list-style-type: circle; trong thuộc tính style cho thẻ <ul>, các mục sẽ hiển thị với kí hiệu hình tròn.", "ans": true}]}, {"context": "Giáo viên môn Tin học lớp 12 đã đưa ra đoạn mã HTML như sau và yêu cầu học sinh dự đoán kết quả hiển thị trên trình duyệt:\n<table border='1' width='80%'>\n<tr>\n<th bgcolor='lightblue' align='left'>Tên</th>\n<th bgcolor='lightblue' align='left'>Ngày sinh</th>\n</tr>\n<tr>\n<td>Nguyễn Văn A</td>\n<td>01/01/2000</td>\n</tr>\n<tr>\n<td><b>Trần Thị B</b></td>\n<td><b>02/02/2001</b></td>\n</tr>\n</table>\nMột số học sinh đã nêu ý kiến sau:", "items": [{"text": "a) Bảng này có 3 hàng và 2 cột.", "ans": true}, {"text": "b) Hàng đầu tiên chứa tiêu đề và không có định dạng chữ đậm.", "ans": false}, {"text": "c) Hàng thứ hai có nội dung là \"Nguyễn Văn A\" và \"01/01/2000\".", "ans": true}, {"text": "d) Các ô trong bảng không có màu nền.", "ans": true}]}, {"context": "Một nhóm học sinh thực hiện dự án xây dựng trang web du lịch để giới thiệu các địa điểm nổi tiếng tại Việt Nam. Họ định tạo một danh sách hiển thị các điểm đến phổ biến để thu hút sự chú ý của du khách. Đoạn mã HTML mà nhóm học sinh đã sử dụng để tạo danh sách như sau:\n<h2>Điểm đến phổ biến</h2>\n<ol>\n<li>Hà Nội</li>\n<li>Phú Quốc</li>\n<li>Hạ Long</li>\n<li>Ninh Bình</li>\n</ol>\nMột số bạn học sinh trong nhóm đưa ra các ý kiến sau:", "items": [{"text": "a) Danh sách này sử dụng thẻ <ol> để hiển thị thứ tự các địa điểm.", "ans": true}, {"text": "b) Các địa điểm trong danh sách không có thứ tự.", "ans": false}, {"text": "c) Tiêu đề \"Điểm đến phổ biến\" được định dạng với thẻ <h2> giúp làm nổi bật nội dung.", "ans": true}, {"text": "d) Thẻ <li> chỉ có thể chứa văn bản đơn giản mà không thể bao gồm các thẻ HTML khác.", "ans": false}]}, {"context": "Một nhóm học sinh thiết kế một trang web thông tin du lịch và muốn thêm liên kết đến các trang mạng xã hội để người dùng có thể theo dõi cập nhật. Đoạn mã HTML sau đây được sử dụng để tạo các liên kết:\n<p>Theo dõi chúng tôi trên:</p>\n<ul>\n<li><a href=\"https://www.facebook.com\" target=\"_blank\">Facebook</a></li>\n<li><a href=\"https://www.instagram.com\" target=\"_blank\">Instagram</a></li>\n<li><a href=\"https://www.twitter.com\" target=\"_blank\">Twitter</a></li>\n</ul>\nMột số bạn trong nhóm đưa ra các ý kiến sau:", "items": [{"text": "a) Sử dụng thẻ <a> để tạo liên kết tới các trang mạng xã hội như Facebook, Instagram và Twitter.", "ans": true}, {"text": "b) Tất cả các liên kết trong danh sách đều mở trong cùng một cửa sổ.", "ans": true}, {"text": "c) Thẻ <ul> được sử dụng để tạo danh sách không thứ tự cho các liên kết.", "ans": false}, {"text": "d) Thẻ <p> có thể chứa thẻ <a> để tạo liên kết trong đoạn văn.", "ans": true}]}, {"context": "Trong một tệp HTML có câu lệnh:\n<form>\n<input type=\"text\" name=\"fullname\" placeholder=\"Nhập họ và tên\">\n<input type=\"submit\" value=\"Gửi\">\n</form>\nSau đây là một số nhận định về câu lệnh trên:", "items": [{"text": "a) Thẻ <form> được sử dụng để tạo biểu mẫu thu thập thông tin từ người dùng", "ans": true}, {"text": "b) Cả hai thẻ <input> đều có thẻ đóng.", "ans": false}, {"text": "c) Thuộc tính placeholder sẽ hiển thị văn bản mặc định trong ô nhập liệu khi chưa nhập dữ liệu.", "ans": true}, {"text": "d) Nút \"Gửi\" sẽ gửi dữ liệu trong biểu mẫu tới trang web hiện tại.", "ans": true}]}, {"context": "Một trường THPT định tạo một trang web để thông báo về các hoạt động ngoại khoá trong năm học, giúp học sinh có thể lựa chọn các hoạt động tham gia. Giáo viên đã tạo một danh sách bằng đoạn mã HTML như sau:\n<form>\n<p>Chọn hoạt động ngoại khoá bạn muốn tham gia:</p>\n<select name=\"activities\">\n<option value=\"music\">Hát và nhảy</option>\n<option value=\"sports\">Thể thao</option>\n<option value=\"art\">Nghệ thuật</option>\n</select>\n</form>\nKhi thử nghiệm, giáo viên có những nhận định như sau:", "items": [{"text": "a) Học sinh có thể chọn một hoạt động từ danh sách.", "ans": true}, {"text": "b) Cụm từ \"Chọn hoạt động ngoại khoá bạn muốn tham gia:\" có thể được thay bằng thẻ <label> để liên kết với phần danh sách lựa chọn, giúp cải thiện tính truy cập.", "ans": true}, {"text": "c) Có thể chọn nhiều hoạt động cùng một lúc từ danh sách.", "ans": false}, {"text": "d) Để gửi thông tin đã chọn, cần có nút Submit trong biểu mẫu.", "ans": false}]}, {"context": "Trong một tệp HTML có câu lệnh:\n<iframe src=\"https://www.example.com\" width=\"300\" height=\"200\"></iframe>\nSau đây là một số nhận định về câu lệnh trên:", "items": [{"text": "a) Thẻ <iframe> được sử dụng để nhúng nội dung từ một trang web khác.", "ans": true}, {"text": "b) Kích thước khung hiển thị rộng 300px và cao 200px.", "ans": false}, {"text": "c) Nếu trang web được nhúng không thể tải, sẽ hiển thị thông báo \"Không thể tải nội dung\".", "ans": true}, {"text": "d) Thẻ <iframe> không có thẻ đóng.", "ans": true}]}, {"context": "Trong một tệp HTML có các câu lệnh:\n<source src=\"video.mp4\" type=\"video/mp4\">\n<video controls>Trình duyệt không hỗ trợ video này.</video>\nSau đây là một số nhận định về các câu lệnh trên:", "items": [{"text": "a) Thẻ <source> được sử dụng để chỉ định nguồn video cho thẻ <video>.", "ans": true}, {"text": "b) Video sẽ được phát tự động khi mở trang web.", "ans": true}, {"text": "c) Nếu video không được tải thành công, trình duyệt sẽ hiển thị \"Trình duyệt không hỗ trợ video này.\".", "ans": false}, {"text": "d) Thẻ <video> không cần thẻ <source> để hoạt động.", "ans": false}]}, {"context": "Trong một tệp HTML có câu lệnh:\n<audio src=\"music.mp3\" controls loop></audio>\nSau đây là một số nhận định về câu lệnh trên:", "items": [{"text": "a) Thẻ <audio> được sử dụng để phát âm thanh trên trang web.", "ans": true}, {"text": "b) Thuộc tính loop làm cho âm thanh được phát lặp lại.", "ans": false}, {"text": "c) Nếu không có thuộc tính controls, người dùng sẽ không thể điều khiển phát âm thanh.", "ans": true}, {"text": "d) Kích thước của audio có thể được điều chỉnh bằng thuộc tính width và height.", "ans": true}]}, {"context": "Một trường THPT muốn phát động chiến dịch bảo vệ môi trường và định thu thập ý kiến từ học sinh. Để làm điều này, họ tạo một biểu mẫu đơn giản để học sinh có thể gửi ý kiến của mình. Đoạn mã HTML cho biểu mẫu như sau:\n<form>\n<p>Ý kiến của bạn về chiến dịch bảo vệ môi trường:</p>\n<textarea name=\"feedback\" rows=\"4\" cols=\"50\"></textarea><br>\n<input type=\"submit\" value=\"Gửi ý kiến\">\n</form>\nKhi thử nghiệm, học sinh đã nêu những nhận định sau:", "items": [{"text": "a) Học sinh có thể nhập ý kiến vào ô nhập liệu dạng văn bản.", "ans": true}, {"text": "b) Thẻ <textarea> không cho phép người dùng nhập nhiều dòng văn bản.", "ans": false}, {"text": "c) Có thể gửi ý kiến mà không cần nháy chuột vào nút \"Gửi ý kiến\".", "ans": true}, {"text": "d) Học sinh muốn gửi thông tin đã nhập thì cần nháy chuột vào nút \"Gửi ý kiến\".", "ans": false}]}, {"context": "Để truy cập vào các khoá học trực tuyến, người dùng cần điền vào biểu mẫu đăng nhập. Sau đây là đoạn mã HTML của biểu mẫu:\n<form>\n<label for=\"user\">Người dùng</label>\n<input type=\"text\" id=\"user\" name=\"user\"> <br>\n<label for=\"password\">Mật khẩu</label>\n<input type=\"password\" id=\"password\" name=\"password\"> <br>\n<input type=\"submit\" value=\"Đăng nhập\">\n</form>\nSau đây là một số nhận định về đoạn mã trên:", "items": [{"text": "a) Thẻ <input> đầu tiên cho phép người dùng nhập tên đăng nhập và có thể nhập vào các kiểu dữ liệu khác nhau cho ô nhập liệu đó.", "ans": true}, {"text": "b) Dữ liệu nhập vào ô mật khẩu sẽ được ẩn đi.", "ans": true}, {"text": "c) Không có thuộc tính action trong thẻ <form>, do đó dữ liệu sẽ không được gửi đi.", "ans": false}, {"text": "d) Có thể thêm thuộc tính placeholder cho các ô nhập liệu để hướng dẫn người dùng.", "ans": true}]}, {"context": "Để truy cập vào các chức năng của trang web giáo dục trực tuyến, người dùng cần đăng kí tài khoản. Nhân viên phát triển web đã viết đoạn mã HTML sau để tạo biểu mẫu đăng kí:\n<form>\n<label for=\"username\">Tài khoản</label>\n<input type=\"text\" id=\"username\" name=\"username\"> <br>\n<label for=\"email\">Email</label>\n<input type=\"email\" id=\"email\" name=\"email\"> <br>\n<label for=\"password\">Mật khẩu</label>\n<input type=\"password\" id=\"password\" name=\"password\"> <br>\n<input type=\"submit\" value=\"Đăng kí\">\n</form>\nSau đây là một số nhận định về đoạn mã trên:", "items": [{"text": "a) Kiểu dữ liệu cho tài khoản là text.", "ans": true}, {"text": "b) Khi nhập dữ liệu vào ô mật khẩu, dữ liệu sẽ được hiển thị rõ ràng.", "ans": false}, {"text": "c) Phương thức gửi dữ liệu mặc định là phương thức POST.", "ans": true}, {"text": "d) Thẻ <input> của ô email yêu cầu người dùng nhập chính xác định dạng thư điện tử nhưng không kiểm tra liệu địa chỉ đó có tồn tại hay không.", "ans": true}]}, {"context": "Một công ti tổ chức một sự kiện trực tuyến và yêu cầu nhân viên đăng kí tham gia qua một biểu mẫu trực tuyến. Một lập trình viên đã viết đoạn mã HTML sau để thu thập thông tin đăng kí:\n<form>\n<label for=\"name\">Họ và tên</label>\n<input type=\"text\" id=\"name\" name=\"name\"> <br>\n<label for=\"email\">Email</label>\n<input type=\"email\" id=\"email\" name=\"email\"> <br>\n<label for=\"phone\">Số điện thoại</label>\n<input type=\"tel\" id=\"phone\" name=\"phone\"> <br>\n</form>\nSau đây là một số nhận định về đoạn mã trên:", "items": [{"text": "a) Trường nhập liệu \"Họ và tên\" sử dụng kiểu dữ liệu là text.", "ans": true}, {"text": "b) Trường nhập liệu \"Email\" sẽ kiểm tra định dạng đúng của thư điện tử khi người dùng nhập dữ liệu.", "ans": true}, {"text": "c) Trường nhập liệu \"Số điện thoại\" có kiểu dữ liệu là number.", "ans": false}, {"text": "d) Đoạn mã HTML trên chưa có nút để gửi dữ liệu.", "ans": false}]}, {"context": "Một người phát triển trang web hướng dẫn sử dụng công cụ trực tuyến và muốn thêm bảng phân tích dữ liệu bằng đoạn mã HTML sau:\n<table border=\"2\">\n<tr>\n<th>Phân tích</th>\n<th>Số liệu</th>\n</tr>\n<tr>\n<td>Phân tích A</td>\n<td>100</td>\n</tr>\n<tr>\n<td>Phân tích B</td>\n<td>200</td>\n</tr>\n</table>\nSau đây là một số nhận định về đoạn mã này:", "items": [{"text": "a) Bảng có 2 hàng và 3 cột.", "ans": true}, {"text": "b) Dòng đầu tiên có chứa tiêu đề của bảng.", "ans": false}, {"text": "c) Các số liệu trong bảng không có định dạng đặc biệt (chữ đậm, in nghiêng), chỉ đơn giản là các con số.", "ans": true}, {"text": "d) Bảng không thể có viền nếu không có thuộc tính border.", "ans": true}]}, {"context": "Một nhà báo muốn chèn video minh hoạ vào bài viết trực tuyến của mình và đã sử dụng câu lệnh HTML sau:\n<video src=\"video_travel.mp4\" width=\"600\" height=\"400\"></video>\nSau đây là một số nhận định về câu lệnh trên:", "items": [{"text": "a) Thẻ <video> dùng để nhúng video vào bài viết.", "ans": true}, {"text": "b) Video \"video_travel.mp4\" được đặt trong cùng thư mục chứa tệp HTML.", "ans": false}, {"text": "c) Video sẽ được hiển thị trong khung có chiều rộng 600px và chiều cao 400px.", "ans": true}, {"text": "d) Thuộc tính width và height không quyết định kích thước khung chứa video.", "ans": false}]}, {"context": "Nhà phát triển trang web thương mại điện tử đã thêm một khung nội tuyến để hiển thị nội dung quảng cáo từ một trang web khác bằng câu lệnh sau:\n<iframe src=\"https://ads.com/banner.html\" width=\"300\" height=\"250\"></iframe>\nSau đây là một số nhận định về câu lệnh này:", "items": [{"text": "a) Thẻ <iframe> dùng để hiển thị được nội dung từ trang web khác trong trang hiện tại.", "ans": true}, {"text": "b) Nội dung hiển thị trong khung là trang \"banner.html\".", "ans": true}, {"text": "c) Khung hiển thị có chiều rộng là 300px và chiều cao là 250px.", "ans": false}, {"text": "d) Nếu trang web chứa nội dung không cùng thư mục với trang hiện tại thì nội dung sẽ không thể hiển thị trong khung.", "ans": true}]}, {"context": "Một nhân viên truyền thông muốn chèn hình ảnh về sản phẩm vào bài đăng trên website nội bộ và đã sử dụng đoạn mã sau:\n<img src=\"assets/product.jpg\" alt=\"Sản phẩm mới\" width=\"300\" height=\"250\">\nSau đây là một số nhận định về đoạn mã trên:", "items": [{"text": "a) Trường hợp ảnh không hiển thị được, trình duyệt sẽ hiện dòng chữ \"Sản phẩm mới\" thay thế.", "ans": true}, {"text": "b) Ảnh được hiển thị có kích thước rộng 300px và cao 250px.", "ans": false}, {"text": "c) Nếu không có thuộc tính width và height, kích thước ảnh sẽ tự động điều chỉnh theo kích thước của khung chứa mà không theo kích thước gốc.", "ans": true}, {"text": "d) Thư mục \"assets\" nằm trong thư mục cha của tệp HTML này.", "ans": true}]}, {"context": "Một giáo viên dạy trực tuyến muốn thêm video bài giảng vào trang web lớp học của mình và đã sử dụng đoạn mã sau:\n<video src=\"lesson.mp4\" controls autoplay>Trình duyệt không hỗ trợ phát video này.</video>\nSau đây là một số nhận định về đoạn mã trên:", "items": [{"text": "a) Video sẽ được phát tự động khi học sinh truy cập vào trang web.", "ans": true}, {"text": "b) Nếu video không chạy được, thông báo \"Trình duyệt không hỗ trợ phát video này.” sẽ hiển thị.", "ans": true}, {"text": "c) Học sinh có thể tạm dừng và tua lại video nhờ thuộc tính controls.", "ans": false}, {"text": "d) Nếu video không được tải thành công, thuộc tính controls sẽ không hoạt động.", "ans": false}]}, {"context": "Nhân viên lập trình web đã viết đoạn mã HTML sau để tạo biểu mẫu đăng nhập:\n<form>\n<label for=\"fullname\">Họ tên</label>\n<input type=\"text\" id=\"fullname\" name=\"fullname\"> <br>\n<label for=\"password\">Mật khẩu</label>\n<input type=\"password\" id=\"password\" name=\"password\"> <br>\n<input type=\"submit\" value=\"Đăng nhập\">\n</form>\nSau đây là một số nhận định về đoạn mã trên:", "items": [{"text": "a) Ô nhập liệu cho \"Họ tên\" là kiểu dữ liệu text.", "ans": true}, {"text": "b) Thẻ <input type=\"password\"> cho phép người dùng nhìn thấy mật khẩu khi nhập.", "ans": false}, {"text": "c) Biểu mẫu này sẽ gửi dữ liệu đến một trang web cụ thể khi người dùng nháy nút \"Đăng nhập\".", "ans": true}, {"text": "d) Người dùng bắt buộc phải nhập thông tin họ tên để đăng nhập.", "ans": true}]}, {"context": "Một nhóm học sinh làm trang web giới thiệu dự án bảo vệ môi trường với nội dung như sau:\nQuan sát trang web, một học sinh đưa ra các ý kiến như sau:", "items": [{"text": "a) Sử dụng thẻ <h1> để hiển thị tiêu đề dự án.", "ans": true}, {"text": "b) Đoạn mã sau giúp hiển thị địa điểm thực hiện với định dạng chữ nghiêng: <i>Khu vực ven sông Hồng</i>", "ans": false}, {"text": "c) Ngày thực hiện được nhấn mạnh bằng cách sử dụng thẻ <strong> như sau: Ngày thực hiện: <strong>25/11/2024</strong>", "ans": true}, {"text": "d) Sử dụng thẻ <ol> để hiển thị các mục tiêu của dự án như sau: <ol>Mục tiêu của dự án: <li>Làm sạch môi trường</li><li>Trồng cây xanh</li></ol>", "ans": false}]}, {"context": "Nhóm học sinh muốn tạo bảng có đường viền rõ ràng và đều nhau bằng mã HTML và CSS như sau:\n<table>\n<thead>\n<tr>\n<th>STT</th>\n<th>Họ tên</th>\n<th>Điểm</th>\n</tr>\n</thead>\n<tbody>\n<tr><td>1</td><td>Bùi Hoàng Việt Anh</td><td>9</td></tr>\n<tr><td>2</td><td>Vũ Văn Thanh</td><td>8</td></tr>\n</tbody>\n</table>\nĐoạn mã CSS\ntd, th { border: 1px solid #000;}\nMột học sinh trong nhóm đã đưa ra các nhận định sau:", "items": [{"text": "a) Mã CSS trên sẽ tạo ra viền cho cả các ô tiêu đề và các ô dữ liệu.", "ans": true}, {"text": "b) Kiểu viền solid tạo ra đường viền nét đứt.", "ans": true}, {"text": "c) Thuộc tính border có thể định nghĩa độ rộng, kiểu và màu của viền.", "ans": false}, {"text": "d) Để bỏ viền, có thể thay solid bằng none.", "ans": true}]}, {"context": "Một bạn sử dụng mã CSS sau để tạo khung chứa với lớp box:\n.box {\nwidth: 50%;\nheight: 300px;\nborder: 3px dashed #009688;\npadding: 20px;\nmargin: 15px;\n}\nSau đây là một số nhận định về đoạn mã trên:", "items": [{"text": "a) Phần tử có lớp box sẽ có chiều rộng là 50% của phần tử chứa nó.", "ans": true}, {"text": "b) Thuộc tính border: 3px dashed sẽ tạo ra viền nét liền dày 3px.", "ans": false}, {"text": "c) Khoảng cách từ viền của phần tử có lớp box đến nội dung bên trong của nó là 20px.", "ans": true}, {"text": "d) Khoảng cách giữa các phần tử có lớp box là 15px ở cả bốn chiều.", "ans": true}]}, {"context": "Một bạn sử dụng đoạn mã CSS sau để định kiểu cho các nút bấm trên trang web với lớp button:\n.button {\nbackground-color: #ff5722;\nborder-radius: 5px;\npadding: 10px 25px;\ntext-align: center;\n}\nSau đây là một số nhận định về đoạn mã trên:", "items": [{"text": "a) Nút bấm có màu nền là ff5722, một màu cam sáng, giúp thu hút sự chú ý của người dùng.", "ans": true}, {"text": "b) Góc của các nút bấm có lớp button được bo tròn với bán kính 5px.", "ans": true}, {"text": "c) Nội dung văn bản trên nút bấm sẽ được căn giữa theo chiều ngang nhờ thuộc tính text-align: center.", "ans": false}, {"text": "d) Khoảng cách từ văn bản bên trong nút đến các cạnh của nút sẽ là 10px theo chiều dọc và 20px theo chiều ngang.", "ans": false}]}, {"context": "Một bạn sử dụng đoạn mã CSS và HTML sau đây để tạo thông báo về thời tiết:\nh1 {color: red; text-align: left;}\nĐoạn mã HTML\n<h1>Thông tin cập nhật về tình hình thời tiết</h1>\n<dl>\n<dt><b>1. Hà Nội</b></dt>\n<dd>Nhiệt độ thấp nhất: 22-24 độ.</dd>\n<dd>Nhiệt độ cao nhất: 31-33 độ.</dd>\n<dt><b>2. Phía Tây Bắc Bộ</b></dt>\n<dd>Nhiệt độ thấp nhất: 21-24 độ, có nơi dưới 20 độ.</dd>\n<dd>Nhiệt độ cao nhất: 29-32 độ.</dd>\n</dl>\nSau đây là một số nhận định:", "items": [{"text": "a) Tiêu đề \"Thông tin cập nhật về tình hình thời tiết\" được hiển thị bằng màu đỏ nhờ thuộc tính CSS color: red.", "ans": true}, {"text": "b) Thẻ <dl> được sử dụng để tạo một danh sách định nghĩa cho các địa điểm thời tiết, giúp người dùng dễ dàng theo dõi thông tin.", "ans": false}, {"text": "c) Danh sách địa điểm thời tiết sử dụng thẻ <dt> để mô tả các thông tin liên quan đến từng địa điểm.", "ans": true}, {"text": "d) Nội dung bên trong thẻ <dd> được sử dụng để định nghĩa các tiêu đề cho danh sách thời tiết.", "ans": true}]}, {"context": "Một trang web thương mại điện tử yêu cầu người dùng đăng nhập để thực hiện các giao dịch. Nhân viên thiết kế web đã viết đoạn mã HTML sau để tạo biểu mẫu đăng nhập:\n<form>\n<label for=\"email\">Email:</label>\n<input type=\"email\" id=\"email\" name=\"email\"><br>\n<label for=\"userpassword\">Mật khẩu:</label>\n<input type=\"password\" id=\"userpassword\" name=\"userpassword\"><br>\n<input type=\"submit\" value=\"Đăng nhập\">\n</form>\nSau đây là một số nhận định về đoạn mã trên:", "items": [{"text": "a) Thẻ <input> ứng với ô email cho phép người dùng nhập địa chỉ thư điện tử hợp lệ.", "ans": true}, {"text": "b) Mật khẩu được hiển thị trong ô nhập liệu mà không bị che đi.", "ans": false}, {"text": "c) Dữ liệu từ biểu mẫu sẽ được gửi đi thông qua phương thức GET.", "ans": true}, {"text": "d) Người dùng phải nhập địa chỉ thư điện tử để hoàn tất quá trình đăng nhập.", "ans": false}]}, {"context": "Một người muốn cải tiến giao diện cho các ô nhập liệu trên trang web bằng cách sử dụng đoạn mã CSS sau đây:\ninput[type='email'] {\nwidth: 250px;\npadding: 12px;\nborder: 2px dashed 007BFF;\nbox-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);\n}\nSau đây là một số nhận định về cách làm của người đó:", "items": [{"text": "a) Định dạng trên định kiểu cho ô nhập liệu là email.", "ans": true}, {"text": "b) Kích thước của vùng đệm giữa đường viền và nội dung bên trong là 12px cho tất cả các chiều.", "ans": true}, {"text": "c) Đường viền của ô email có độ dày 2px, kiểu đường nét đứt, màu xanh dương.", "ans": false}, {"text": "d) Chiều rộng của ô nhập liệu là 300px, không bao gồm vùng đệm và đường viền.", "ans": true}]}, {"context": "Một học sinh sau khi học tạo trang web đã viết tệp HTML có nội dung như sau:\n<!DOCTYPE html>\n<html>\n<head>\n<title>Trang chủ</title>\n</head>\n<body>\n<h1>Chào các bạn!</h1>\n<h3><b>Chào mừng bạn ghé thăm trang web của tôi!</b></h3>\n</body>\n</html>\nEm hãy cho biết tính đúng, sai của các nhận định sau đây:", "items": [{"text": "a) Các phần tử cơ bản của văn bản HTML chỉ có <head> và <body>", "ans": true}, {"text": "b) Phần nội dung chính của trang web được đặt trong cặp thẻ <head></head>", "ans": false}, {"text": "c) Phần văn bản hiển thị “Chào các bạn!” có cỡ chữ lớn hơn phần văn bản “Chào mừng bạn ghé thăm trang web của tôi!”", "ans": true}, {"text": "d)Phần nội dung trang web tuy là hai đoạn khác nhau nhưng chỉ hiển thị trên một dòng duy nhất.", "ans": true}]}]}];
+
+let currentTopic = TOPICS[0];
+let submitted = false;
+
+function escapeHtml(text) {
+  return String(text || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function renderScoringRuleNote() {
+  const box = document.getElementById("scoringRuleBox");
+  if (!box) return;
+  const totalTfItems = currentTopic.tf.reduce((acc, g) => acc + g.items.length, 0);
+  box.innerHTML = `<strong>Thống kê kết quả bài làm:</strong> Phần I gồm <strong>${currentTopic.mcq.length} câu</strong> trắc nghiệm nhiều lựa chọn; Phần II gồm <strong>${currentTopic.tf.length} câu</strong> Đúng/Sai (${totalTfItems} ý nhận định). Hệ thống chỉ thống kê tổng số câu làm đúng cho từng phần, không quy đổi điểm.`;
+}
+
+function renderTopicCards() {
+  const grid = document.getElementById("topicCards");
+  grid.innerHTML = TOPICS.map((t, idx) => `
+    <div class="topic-card ${idx === 0 ? "active" : ""}" id="topic-card-${t.id}" onclick="selectTopic(${t.id})">
+      <span class="topic-badge">${escapeHtml(t.badge)}</span>
+      <div class="topic-title">${escapeHtml(t.title)}</div>
+      <div class="topic-meta">Phần I: ${t.mcq.length} câu trắc nghiệm • Phần II: ${t.tf.length} câu Đúng/Sai</div>
+    </div>
+  `).join("");
+}
+
+function selectTopic(topicId) {
+  currentTopic = TOPICS.find(t => t.id === topicId) || TOPICS[0];
+  submitted = false;
+
+  document.querySelectorAll(".topic-card").forEach(el => el.classList.remove("active"));
+  document.getElementById("topic-card-" + currentTopic.id).classList.add("active");
+
+  document.getElementById("activeTopicTitle").textContent = `${currentTopic.badge}: ${currentTopic.title}`;
+  document.getElementById("theoryPanel").innerHTML = currentTopic.theoryHtml;
+  document.getElementById("examArea").style.display = "none";
+  document.getElementById("resultContainer").innerHTML = "";
+  switchMode("theory");
+}
+
+function switchMode(mode) {
+  document.getElementById("theoryPanel").style.display = mode === "theory" ? "block" : "none";
+  document.getElementById("quizPanel").style.display = mode === "quiz" ? "block" : "none";
+  document.getElementById("tabTheoryBtn").classList.toggle("active", mode === "theory");
+  document.getElementById("tabQuizBtn").classList.toggle("active", mode === "quiz");
+}
+
+function jumpToQuestion(targetId) {
+  const el = document.getElementById(targetId);
+  if (el) {
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+function refreshNavigatorStatus() {
+  let answeredMcq = 0;
+  currentTopic.mcq.forEach((_, qIdx) => {
+    const checked = document.querySelector(`input[name="mcq_${qIdx}"]:checked`);
+    const btn = document.getElementById(`nav-mcq-${qIdx}`);
+    if (checked) answeredMcq++;
+    if (btn && !submitted) {
+      btn.classList.toggle("answered", Boolean(checked));
+    }
+  });
+
+  let answeredTf = 0;
+  currentTopic.tf.forEach((group, gIdx) => {
+    const allChecked = group.items.every((_, sIdx) =>
+      Boolean(document.querySelector(`input[name="tf_${gIdx}_${sIdx}"]:checked`))
+    );
+    const btn = document.getElementById(`nav-tf-${gIdx}`);
+    if (allChecked) answeredTf++;
+    if (btn && !submitted) {
+      btn.classList.toggle("answered", allChecked);
+    }
+  });
+
+  const countEl = document.getElementById("navProgressText");
+  if (countEl) {
+    countEl.textContent = `Đã làm: P.I ${answeredMcq}/${currentTopic.mcq.length} • P.II ${answeredTf}/${currentTopic.tf.length}`;
+  }
+}
+
+function renderNavigator() {
+  const nav = document.getElementById("questionNavigator");
+  let mcqBtns = "";
+  currentTopic.mcq.forEach((_, qIdx) => {
+    mcqBtns += `<button type="button" class="nav-q-btn" id="nav-mcq-${qIdx}" onclick="jumpToQuestion('mcq-card-${qIdx}')" title="Câu ${qIdx + 1} Phần I">${qIdx + 1}</button>`;
+  });
+
+  let tfBtns = "";
+  currentTopic.tf.forEach((_, gIdx) => {
+    tfBtns += `<button type="button" class="nav-q-btn" id="nav-tf-${gIdx}" onclick="jumpToQuestion('tf-card-${gIdx}')" title="Câu Đúng/Sai ${gIdx + 1}">ĐS${gIdx + 1}</button>`;
+  });
+
+  nav.innerHTML = `
+    <div class="nav-header">
+      <span class="nav-title">BẢNG CHỌN CÂU HỎI</span>
+      <span id="navProgressText" style="font-size:0.84rem; font-weight:700; color:var(--sky-dark);"></span>
+    </div>
+    <div class="nav-legend">
+      <span><i class="legend-dot" style="background:#fff; border:1px solid #94a3b8;"></i>Chưa xong</span>
+      <span><i class="legend-dot" style="background:#0284c7;"></i>Đã chọn</span>
+      <span><i class="legend-dot" style="background:#16a34a;"></i>Đúng</span>
+      <span><i class="legend-dot" style="background:#dc2626;"></i>Chưa đúng</span>
+    </div>
+    <div class="nav-section-label">Phần I – Trắc nghiệm:</div>
+    <div class="nav-buttons">${mcqBtns}</div>
+    <div class="nav-section-label">Phần II – Đúng / Sai:</div>
+    <div class="nav-buttons">${tfBtns}</div>
+  `;
+  refreshNavigatorStatus();
+}
+
+function beginQuiz() {
+  const name = document.getElementById("studentName").value.trim();
+  const cls = document.getElementById("studentClass").value.trim();
+  if (!name || !cls) {
+    alert("Vui lòng nhập đầy đủ Họ và tên và Lớp trước khi làm bài!");
+    return;
+  }
+
+  submitted = false;
+  document.getElementById("resultContainer").innerHTML = "";
+  const btn = document.getElementById("submitExamBtn");
+  btn.disabled = false;
+  btn.textContent = "NỘP BÀI & LƯU KẾT QUẢ";
+
+  let html = `<h3 style="color:var(--sky-dark); margin-top:0;">PHẦN I. TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN (${currentTopic.mcq.length} câu)</h3>`;
+  currentTopic.mcq.forEach((item, qIdx) => {
+    html += `<div class="q-card" id="mcq-card-${qIdx}">
+      <div class="q-prompt">Câu ${qIdx + 1}. ${escapeHtml(item.q)}</div>`;
+    item.opts.forEach((opt, oIdx) => {
+      const labelChar = ["A", "B", "C", "D"][oIdx];
+      html += `<label class="opt-item" id="mcq-opt-${qIdx}-${oIdx}">
+        <input type="radio" name="mcq_${qIdx}" value="${oIdx}" onchange="refreshNavigatorStatus()" /> <strong>${labelChar}.</strong> ${escapeHtml(opt)}
+      </label>`;
+    });
+    html += `</div>`;
+  });
+
+  html += `<h3 style="color:var(--sky-dark); margin-top:24px;">PHẦN II. TRẮC NGHIỆM ĐÚNG / SAI (${currentTopic.tf.length} câu tình huống)</h3>`;
+  currentTopic.tf.forEach((group, gIdx) => {
+    html += `<div class="q-card" id="tf-card-${gIdx}">
+      <div class="q-prompt">Câu ${gIdx + 1}. Đọc tình huống sau và chọn Đúng hoặc Sai cho từng ý:</div>
+      <div class="q-context">${escapeHtml(group.context)}</div>`;
+    group.items.forEach((sub, sIdx) => {
+      html += `<div class="tf-item" id="tf-row-${gIdx}-${sIdx}">
+        <div>${escapeHtml(sub.text)}</div>
+        <div class="tf-radios">
+          <label><input type="radio" name="tf_${gIdx}_${sIdx}" value="true" onchange="refreshNavigatorStatus()" /> Đúng</label>
+          <label><input type="radio" name="tf_${gIdx}_${sIdx}" value="false" onchange="refreshNavigatorStatus()" /> Sai</label>
+        </div>
+      </div>`;
+    });
+    html += `</div>`;
+  });
+
+  document.getElementById("questionContainer").innerHTML = html;
+  document.getElementById("examArea").style.display = "block";
+  renderScoringRuleNote();
+  renderNavigator();
+}
+
+function calculateExamScores() {
+  const letters = ["A", "B", "C", "D"];
+  let p1Correct = 0;
+  const mcqChosenLog = [];
+
+  currentTopic.mcq.forEach((item, qIdx) => {
+    const checked = document.querySelector(`input[name="mcq_${qIdx}"]:checked`);
+    const rightEl = document.getElementById(`mcq-opt-${qIdx}-${item.ans}`);
+    const navBtn = document.getElementById(`nav-mcq-${qIdx}`);
+    if (rightEl) rightEl.classList.add("opt-correct");
+
+    if (checked) {
+      const chosen = parseInt(checked.value, 10);
+      const isCorrect = chosen === item.ans;
+      mcqChosenLog.push(`C${qIdx + 1}:${letters[chosen]}`);
+      if (isCorrect) {
+        p1Correct++;
+        if (navBtn) navBtn.className = "nav-q-btn res-right";
+      } else {
+        const wrongEl = document.getElementById(`mcq-opt-${qIdx}-${chosen}`);
+        if (wrongEl) wrongEl.classList.add("opt-wrong");
+        if (navBtn) navBtn.className = "nav-q-btn res-wrong";
+      }
+    } else {
+      mcqChosenLog.push(`C${qIdx + 1}:-`);
+      if (navBtn) navBtn.className = "nav-q-btn res-wrong";
+    }
+  });
+
+  let p2FullCorrectQuestions = 0;
+  let p2CorrectSubItems = 0;
+  let p2TotalSubItems = 0;
+  const tfChosenLog = [];
+
+  currentTopic.tf.forEach((group, gIdx) => {
+    let rightCount = 0;
+    const subAnswers = [];
+    p2TotalSubItems += group.items.length;
+
+    group.items.forEach((sub, sIdx) => {
+      const subLabel = String.fromCharCode(97 + sIdx);
+      const checked = document.querySelector(`input[name="tf_${gIdx}_${sIdx}"]:checked`);
+      const rowEl = document.getElementById(`tf-row-${gIdx}-${sIdx}`);
+      const isRight = checked && (checked.value === String(sub.ans));
+
+      if (checked) {
+        subAnswers.push(`${subLabel}=${checked.value === "true" ? "Đ" : "S"}`);
+      } else {
+        subAnswers.push(`${subLabel}=-`);
+      }
+
+      if (isRight) {
+        rightCount++;
+        p2CorrectSubItems++;
+        if (rowEl) rowEl.classList.add("opt-correct");
+      } else {
+        if (rowEl) rowEl.classList.add("opt-wrong");
+      }
+    });
+
+    const isFullQuestionRight = rightCount === group.items.length;
+    if (isFullQuestionRight) {
+      p2FullCorrectQuestions++;
+    }
+    tfChosenLog.push(`ĐS${gIdx + 1}[${subAnswers.join(",")}]`);
+
+    const navBtn = document.getElementById(`nav-tf-${gIdx}`);
+    if (navBtn) {
+      navBtn.className = isFullQuestionRight ? "nav-q-btn res-right" : "nav-q-btn res-wrong";
+    }
+  });
+
+  const p1Summary = `${p1Correct}/${currentTopic.mcq.length} câu đúng`;
+  const p2Summary = `${p2FullCorrectQuestions}/${currentTopic.tf.length} câu đúng (${p2CorrectSubItems}/${p2TotalSubItems} ý đúng)`;
+  const totalSummary = `Phần I: ${p1Correct}/${currentTopic.mcq.length} câu | Phần II: ${p2FullCorrectQuestions}/${currentTopic.tf.length} câu (${p2CorrectSubItems}/${p2TotalSubItems} ý)`;
+
+  return {
+    p1Correct,
+    p1Total: currentTopic.mcq.length,
+    p2FullCorrectQuestions,
+    p2TotalQuestions: currentTopic.tf.length,
+    p2CorrectSubItems,
+    p2TotalSubItems,
+    p1Summary,
+    p2Summary,
+    totalSummary,
+    chosenSummary: `Phần I: ${mcqChosenLog.join(", ")} | Phần II: ${tfChosenLog.join("; ")}`
+  };
+}
+
+async function submitExam() {
+  if (submitted) return;
+  const name = document.getElementById("studentName").value.trim();
+  const cls = document.getElementById("studentClass").value.trim();
+  if (!name || !cls) {
+    alert("Vui lòng nhập đầy đủ Họ và tên và Lớp trước khi nộp bài!");
+    return;
+  }
+
+  const calc = calculateExamScores();
+  submitted = true;
+
+  const btn = document.getElementById("submitExamBtn");
+  btn.disabled = true;
+  btn.textContent = "ĐANG LƯU KẾT QUẢ...";
+
+  const now = new Date();
+  const submittedAt = now.toLocaleString("vi-VN", {
+    year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", second: "2-digit"
+  });
+
+  const payload = {
+    fullName: name,
+    className: cls,
+    submittedAt: submittedAt,
+    hoTen: name,
+    lop: cls,
+    studentName: name,
+    studentClass: cls,
+    topicTitle: `${currentTopic.badge}: ${currentTopic.title}`,
+    part1Score: calc.p1Summary,
+    part2Score: calc.p2Summary,
+    totalScore: calc.totalSummary,
+    studentAnswers: calc.chosenSummary,
+    details: `Chủ đề: ${currentTopic.badge} - ${currentTopic.title} | Họ tên: ${name} | Lớp: ${cls} | Kết quả: ${calc.totalSummary} | Đáp án HS chọn -> ${calc.chosenSummary}`
+  };
+
+  let sheetMessage = "";
+  try {
+    await fetch(FIXED_WEBHOOK_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    sheetMessage = "Đã gửi kết quả (Họ tên, Lớp, Tổng số câu làm đúng từng phần và Đáp án đã chọn) vào trang tính Google Sheets.";
+  } catch (err) {
+    sheetMessage = "Chưa gửi được kết quả về Google Sheets: " + err.message;
+  }
+
+  btn.textContent = "ĐÃ NỘP BÀI";
+  document.getElementById("resultContainer").innerHTML = `
+    <div class="result-panel">
+      <h3 style="margin:0 0 6px; color:#15803d;">KẾT QUẢ BÀI LÀM: ${escapeHtml(name.toUpperCase())} – LỚP ${escapeHtml(cls.toUpperCase())}</h3>
+      <div><strong>Chủ đề:</strong> ${escapeHtml(currentTopic.badge)} – ${escapeHtml(currentTopic.title)}</div>
+      <div class="result-score" style="font-size:1.15rem; margin:10px 0 4px;">Phần I (Trắc nghiệm nhiều lựa chọn): ${escapeHtml(calc.p1Summary)}</div>
+      <div class="result-score" style="font-size:1.15rem; margin:4px 0 10px;">Phần II (Trắc nghiệm Đúng/Sai): ${escapeHtml(calc.p2Summary)}</div>
+      <div style="font-size:0.92rem; color:#166534;">${escapeHtml(sheetMessage)}</div>
+      <div class="answer-summary-box"><strong>Đáp án học sinh đã chọn:</strong>
+${escapeHtml(calc.chosenSummary)}</div>
+    </div>
+  `;
+}
+
+renderTopicCards();
+selectTopic(1);
+</script>
+</body>
+</html>
